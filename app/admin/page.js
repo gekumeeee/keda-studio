@@ -10,6 +10,7 @@ import PricingTab from '@/components/admin/PricingTab';
 import AnalyticsTab from '@/components/admin/AnalyticsTab';
 import ClientProfile from '@/components/admin/ClientProfile';
 import ImageUpload from '@/components/admin/ImageUpload';
+import Field from '@/components/admin/Field';
 import BulkPhotoUpload from '@/components/admin/BulkPhotoUpload';
 import ThemeToggle from '@/components/site/ThemeToggle';
 import { statusOf } from '@/lib/contentPosts';
@@ -233,15 +234,6 @@ function reportDownloadError(err) {
   alert('The PDF couldn’t be made — try again.');
 }
 
-// Stable field wrapper (module-level so inputs never lose focus on re-render).
-function Field({ label, hint, children }) {
-  return (
-    <div className="field">
-      <label>{label}{hint ? <span className="field-hint-inline">{hint}</span> : null}</label>
-      {children}
-    </div>
-  );
-}
 
 // Links an invoice/contract to an existing client record. Picking one calls
 // onPick(client); the caller sets clientId + copies the name into its own
@@ -251,6 +243,7 @@ function ClientPickSelect({ clients, value, onPick }) {
   return (
     <select
       className="client-pick-select"
+      aria-label="Link to a saved client"
       value={value || ''}
       onChange={(e) => {
         const c = clients.find((cl) => cl.id === e.target.value);
@@ -1815,7 +1808,8 @@ export default function AdminPage() {
                             <b>{p.name}</b>
                             {p.description ? <span className="plan-desc">{p.description}</span> : null}
                             <div className="pr">
-                              {p.price ? p.price : '—'} <small>{p.price ? p.currency : ''}{p.cycle ? ` / ${p.cycle}` : ''}</small>
+                              {/* a bare number typed as "4000" reads 4,000 like the PDF does */}
+                              {p.price ? (/^\d+(\.\d+)?$/.test(String(p.price).trim()) ? formatAmount(Number(p.price)) : p.price) : '—'} <small>{p.price ? p.currency : ''}{p.cycle ? ` / ${p.cycle}` : ''}</small>
                             </div>
                           </div>
                           <ul>
@@ -1961,11 +1955,11 @@ export default function AdminPage() {
                       <label className="repeat-label">Rotating words (the middle line cycles through these)</label>
                       {settingsForm.heroWords.map((w, i) => (
                         <div className="repeat-item" key={i}>
-                          <input value={w.text?.[editLang] ?? ''} onChange={(e) => updateWordText(i, e.target.value)} placeholder={isAr ? 'كلمة' : 'word'} />
-                          <select value={w.color} onChange={(e) => updateWordColor(i, e.target.value)}>
+                          <input value={w.text?.[editLang] ?? ''} onChange={(e) => updateWordText(i, e.target.value)} aria-label={`Rotating word ${i + 1}`} placeholder={isAr ? 'كلمة' : 'word'} />
+                          <select value={w.color} onChange={(e) => updateWordColor(i, e.target.value)} aria-label={`Rotating word ${i + 1} colour`}>
                             {WORD_COLORS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                           </select>
-                          <button type="button" className="repeat-remove" onClick={() => removeWord(i)} disabled={settingsForm.heroWords.length <= 1}>✕</button>
+                          <button type="button" className="repeat-remove" aria-label="Remove" title="Remove" onClick={() => removeWord(i)} disabled={settingsForm.heroWords.length <= 1}>✕</button>
                         </div>
                       ))}
                       <button type="button" className="repeat-add" onClick={addWord}>+ Add word</button>
@@ -1989,15 +1983,15 @@ export default function AdminPage() {
                       <div className="repeat-card" key={i}>
                         <div className="repeat-card-head">
                           <span className="repeat-num">{String(i + 1).padStart(2, '0')}</span>
-                          <input value={s.title?.[editLang] ?? ''} onChange={(e) => updateService(i, 'title', e.target.value)} placeholder={isAr ? 'اسم الخدمة' : 'Service title'} />
-                          <button type="button" className="repeat-remove" onClick={() => removeService(i)} disabled={settingsForm.services.length <= 1}>✕</button>
+                          <input value={s.title?.[editLang] ?? ''} onChange={(e) => updateService(i, 'title', e.target.value)} aria-label={`Service ${i + 1} title`} placeholder={isAr ? 'اسم الخدمة' : 'Service title'} />
+                          <button type="button" className="repeat-remove" aria-label="Remove" title="Remove" onClick={() => removeService(i)} disabled={settingsForm.services.length <= 1}>✕</button>
                         </div>
-                        <textarea value={s.desc?.[editLang] ?? ''} onChange={(e) => updateService(i, 'desc', e.target.value)} placeholder={isAr ? 'وصف قصير' : 'Short description'} />
+                        <textarea value={s.desc?.[editLang] ?? ''} onChange={(e) => updateService(i, 'desc', e.target.value)} aria-label={`Service ${i + 1} description`} placeholder={isAr ? 'وصف قصير' : 'Short description'} />
                         <div className="repeat-subrow">
                           <input value={s.tab?.[editLang] ?? ''} onChange={(e) => updateService(i, 'tab', e.target.value)} placeholder={isAr ? 'اسم التاب (قصير)' : 'Short tab label, e.g. Branding'} aria-label="Tab label" />
                         </div>
                         <div className="repeat-subrow">
-                          <input className="neutral-input" value={s.stat ?? ''} onChange={(e) => updateServiceNeutral(i, 'stat', e.target.value)} placeholder="Big number, e.g. 50+" />
+                          <input className="neutral-input" value={s.stat ?? ''} onChange={(e) => updateServiceNeutral(i, 'stat', e.target.value)} aria-label={`Service ${i + 1} big number`} placeholder="Big number, e.g. 50+" />
                           <input value={s.statLabel?.[editLang] ?? ''} onChange={(e) => updateService(i, 'statLabel', e.target.value)} placeholder={isAr ? 'بجانب الرقم، مثلًا هوية' : 'Beside the number, e.g. identities'} aria-label="Number label" />
                         </div>
                         <textarea value={s.points?.[editLang] ?? ''} onChange={(e) => updateService(i, 'points', e.target.value)} placeholder={isAr ? 'نقاط الخدمة — سطر لكل نقطة' : 'Bullet points — one per line'} aria-label="Bullet points" style={{ marginTop: 10 }} />
@@ -2041,14 +2035,14 @@ export default function AdminPage() {
                     {settingsForm.impact.map((it, i) => (
                       <div className="repeat-card" key={i}>
                         <div className="repeat-card-head">
-                          <input className="neutral-input impact-value-input" value={it.value ?? ''} onChange={(e) => updateImpactNeutral(i, 'value', e.target.value)} placeholder="700M+" />
-                          <input value={it.label?.[editLang] ?? ''} onChange={(e) => updateImpact(i, 'label', e.target.value)} placeholder={isAr ? 'العنوان' : 'Label'} />
-                          <select className="neutral-input" value={it.color} onChange={(e) => updateImpactNeutral(i, 'color', e.target.value)}>
+                          <input className="neutral-input impact-value-input" value={it.value ?? ''} onChange={(e) => updateImpactNeutral(i, 'value', e.target.value)} aria-label={`Stat ${i + 1} value`} placeholder="700M+" />
+                          <input value={it.label?.[editLang] ?? ''} onChange={(e) => updateImpact(i, 'label', e.target.value)} aria-label={`Stat ${i + 1} label`} placeholder={isAr ? 'العنوان' : 'Label'} />
+                          <select className="neutral-input" value={it.color} onChange={(e) => updateImpactNeutral(i, 'color', e.target.value)} aria-label={`Stat ${i + 1} colour`}>
                             {WORD_COLORS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                           </select>
-                          <button type="button" className="repeat-remove" onClick={() => removeImpact(i)} disabled={settingsForm.impact.length <= 1}>✕</button>
+                          <button type="button" className="repeat-remove" aria-label="Remove" title="Remove" onClick={() => removeImpact(i)} disabled={settingsForm.impact.length <= 1}>✕</button>
                         </div>
-                        <textarea value={it.sub?.[editLang] ?? ''} onChange={(e) => updateImpact(i, 'sub', e.target.value)} placeholder={isAr ? 'وصف قصير' : 'Short description'} />
+                        <textarea value={it.sub?.[editLang] ?? ''} onChange={(e) => updateImpact(i, 'sub', e.target.value)} aria-label={`Stat ${i + 1} description`} placeholder={isAr ? 'وصف قصير' : 'Short description'} />
                       </div>
                     ))}
                     <button type="button" className="repeat-add" onClick={addImpact}>+ Add number</button>
@@ -2311,7 +2305,7 @@ export default function AdminPage() {
             <h3>{editingClientId ? 'Edit Client' : 'Add Client'}</h3>
             <form onSubmit={saveClient}>
               <Field label="Client name">
-                <input value={clientForm.name} onChange={(e) => setClientForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Sunset Coffee Co." />
+                <input value={clientForm.name} onChange={(e) => setClientForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Sunset Coffee Co." required />
               </Field>
               <Field label="Logo (optional)" hint="shows in the clients bar — without one, the name is shown instead. A PNG with a transparent background works best.">
                 <ImageUpload value={clientForm.logo} onChange={(url) => setClientForm((f) => ({ ...f, logo: url }))} label="Upload logo" />
@@ -2335,7 +2329,7 @@ export default function AdminPage() {
             <form onSubmit={saveInvoice}>
               <div className="field-row">
                 <Field label="Project name">
-                  <input value={invoiceForm.projectName} onChange={(e) => setInvoiceForm((f) => ({ ...f, projectName: e.target.value }))} placeholder="Project name" />
+                  <input value={invoiceForm.projectName} onChange={(e) => setInvoiceForm((f) => ({ ...f, projectName: e.target.value }))} placeholder="Project name" required />
                 </Field>
                 <Field label="Client (optional)" hint="pick a saved client or type a name">
                   <ClientPickSelect
@@ -2368,15 +2362,16 @@ export default function AdminPage() {
                 <div className="repeat-card" key={i}>
                   <div className="repeat-card-head">
                     <span className="repeat-num">{String(i + 1).padStart(2, '0')}</span>
-                    <input value={s.title} onChange={(e) => updateInvoiceSection(i, 'title', e.target.value)} placeholder="Deliverable group name" />
-                    <input className="neutral-input" style={{ flex: 'none', width: 130 }} value={s.price} onChange={(e) => updateInvoiceSection(i, 'price', e.target.value)} placeholder="Price" />
-                    <button type="button" className="repeat-remove" onClick={() => removeInvoiceSection(i)} disabled={invoiceForm.sections.length <= 1}>✕</button>
+                    <input value={s.title} onChange={(e) => updateInvoiceSection(i, 'title', e.target.value)} aria-label={`Deliverable group ${i + 1} name`} placeholder="Deliverable group name" />
+                    <input className="neutral-input" style={{ flex: 'none', width: 130 }} value={s.price} onChange={(e) => updateInvoiceSection(i, 'price', e.target.value)} aria-label={`Deliverable group ${i + 1} price`} placeholder="Price" />
+                    <button type="button" className="repeat-remove" aria-label="Remove" title="Remove" onClick={() => removeInvoiceSection(i)} disabled={invoiceForm.sections.length <= 1}>✕</button>
                   </div>
                   <textarea
                     className="items-textarea"
                     rows={6}
                     value={s.items.join('\n')}
                     onChange={(e) => updateInvoiceSectionItems(i, e.target.value)}
+                    aria-label={`Deliverable group ${i + 1} items, one per line`}
                     placeholder={'One deliverable per line, e.g.\nMascot Logo Design\nBrand Color Palette\nTypography Selection'}
                   />
                 </div>
@@ -2418,7 +2413,7 @@ export default function AdminPage() {
             <h3>{editingPlanId ? 'Edit Plan' : 'New Plan'}</h3>
             <form onSubmit={savePlan}>
               <Field label="Plan name">
-                <input value={planForm.name} onChange={(e) => setPlanForm((f) => ({ ...f, name: e.target.value }))} placeholder="Plan name" />
+                <input value={planForm.name} onChange={(e) => setPlanForm((f) => ({ ...f, name: e.target.value }))} placeholder="Plan name" required />
               </Field>
               <Field label="Short description (optional)">
                 <input value={planForm.description} onChange={(e) => setPlanForm((f) => ({ ...f, description: e.target.value }))} placeholder="One line summary" />
@@ -2479,7 +2474,7 @@ export default function AdminPage() {
             </h3>
             <form onSubmit={saveContract}>
               <Field label="Contract title">
-                <input value={contractForm.title} onChange={(e) => setContractForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Design Services Agreement" />
+                <input value={contractForm.title} onChange={(e) => setContractForm((f) => ({ ...f, title: e.target.value }))} placeholder="e.g. Design Services Agreement" required />
               </Field>
               <div className="field-row">
                 <Field label="This contract is for">
@@ -2516,10 +2511,10 @@ export default function AdminPage() {
               </label>
               {contractForm.items.map((it, i) => (
                 <div className="repeat-item" key={i}>
-                  <input value={it.label} onChange={(e) => updateContractItem(i, 'label', e.target.value)} placeholder={contractForm.partyType === 'employee' ? 'What they will do (e.g. Social media designs)' : 'What will be delivered (e.g. Logo design)'} />
-                  <input className="neutral-input" style={{ flex: 'none', width: 90 }} value={it.quantity} onChange={(e) => updateContractItem(i, 'quantity', e.target.value)} placeholder="Qty" />
-                  <input className="neutral-input" style={{ flex: 'none', width: 110 }} value={it.amount} onChange={(e) => updateContractItem(i, 'amount', e.target.value)} placeholder="Amount" />
-                  <button type="button" className="repeat-remove" onClick={() => removeContractItem(i)} disabled={contractForm.items.length <= 1}>✕</button>
+                  <input value={it.label} onChange={(e) => updateContractItem(i, 'label', e.target.value)} aria-label={`Item ${i + 1}`} placeholder={contractForm.partyType === 'employee' ? 'What they will do (e.g. Social media designs)' : 'What will be delivered (e.g. Logo design)'} />
+                  <input className="neutral-input" style={{ flex: 'none', width: 90 }} value={it.quantity} onChange={(e) => updateContractItem(i, 'quantity', e.target.value)} aria-label={`Item ${i + 1} quantity`} placeholder="Qty" />
+                  <input className="neutral-input" style={{ flex: 'none', width: 110 }} value={it.amount} onChange={(e) => updateContractItem(i, 'amount', e.target.value)} aria-label={`Item ${i + 1} amount`} placeholder="Amount" />
+                  <button type="button" className="repeat-remove" aria-label="Remove" title="Remove" onClick={() => removeContractItem(i)} disabled={contractForm.items.length <= 1}>✕</button>
                 </div>
               ))}
               <button type="button" className="repeat-add" onClick={addContractItem}>+ Add item</button>
