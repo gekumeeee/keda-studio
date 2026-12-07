@@ -8,7 +8,7 @@ import { ArrowIcon, FacebookIcon, InstagramIcon } from './Icons';
 
 const ICONS = { facebook: FacebookIcon, instagram: InstagramIcon };
 
-// The shared header: one rounded bar with the full logo, the three pages,
+// The shared header: one rounded bar with the full logo, the pages,
 // the socials, theme and language switches and the "Contact us" button. On a
 // phone everything but the logo, theme and language folds into the burger,
 // which opens a full-screen menu.
@@ -39,6 +39,7 @@ export default function NavBar({ active, lang, labels, socials }) {
   const pages = [
     { href: '/', key: 'home', label: labels.home },
     { href: '/portfolio', key: 'portfolio', label: labels.portfolio },
+    { href: '/price', key: 'price', label: labels.price },
     { href: '/about', key: 'about', label: labels.about },
   ];
   const close = () => setOpen(false);

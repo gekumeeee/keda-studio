@@ -594,3 +594,70 @@ html[dir="rtl"] .menu.open{clip-path:circle(150% at 44px 50px);}
   /* fewer than four clients: the arc keeps every card */
   .fan:not(:has(.fan-card:nth-child(4))) .fan-card{display:block;}
 }
+
+/* ---------- price page (/price) ----------
+   A term switch over the package cards. The featured package is the acid
+   card; the rest sit on the panel colour. Prices re-price in place. */
+.price-sec{padding-top:clamp(36px,5vw,64px);}
+.pr-switch-wrap{display:flex; justify-content:center; margin-bottom:clamp(28px,4vw,44px);}
+.pr-switch{display:inline-flex; gap:6px; padding:6px; border-radius:999px; background:var(--panel); box-shadow:inset 0 0 0 1px var(--edge); max-width:100%;}
+.pr-switch button{display:inline-flex; align-items:center; gap:8px; padding:12px 20px 10px; border-radius:999px; font-family:var(--display); font-weight:800; font-size:15px; color:var(--fg-dim); transition:background .25s, color .25s; white-space:nowrap;}
+html[dir="rtl"] .pr-switch button{padding:9px 20px 12px; font-size:16px;}
+.pr-switch button:hover{color:var(--fg);}
+.pr-switch button.is-on{background:var(--fg); color:var(--bg);}
+.pr-switch em{font-style:normal; font-size:11.5px; padding:3px 8px 1px; border-radius:999px; background:var(--acid); color:var(--ink);}
+.pr-switch em.x{background:var(--magenta);}
+html[dir="rtl"] .pr-switch em{padding:1px 8px 3px;}
+.pr-grid{display:grid; grid-template-columns:repeat(var(--n),minmax(0,1fr)); gap:16px; align-items:stretch;}
+.pr-card{position:relative; display:flex; flex-direction:column; gap:18px; padding:30px 26px 26px; border-radius:var(--r-lg); background:var(--panel); box-shadow:inset 0 0 0 1px var(--edge); transition:transform .35s var(--ease), box-shadow .35s;}
+.pr-card:hover{transform:translateY(-6px); box-shadow:inset 0 0 0 1px var(--edge-2), var(--soft-shadow);}
+.pr-card.is-featured{background:var(--acid); color:var(--ink); box-shadow:0 30px 60px -20px rgba(214,255,61,.35);}
+.pr-card.is-featured .pr-items li svg{background:var(--ink); color:var(--acid);}
+.pr-badge{position:absolute; top:-13px; inset-inline-start:24px; font-family:var(--display); font-weight:800; font-size:12.5px; letter-spacing:.05em; padding:6px 13px 4px; border-radius:999px; background:var(--acid); color:var(--ink); box-shadow:0 8px 18px rgba(0,0,0,.25);}
+html[dir="rtl"] .pr-badge{letter-spacing:0; font-size:13.5px; padding:4px 13px 6px;}
+.pr-card.is-featured .pr-badge{background:var(--ink); color:var(--acid);}
+.pr-card h3{font-size:clamp(30px,2.8vw,40px);}
+.pr-price{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 10px;}
+.pr-price b{font-family:var(--display); font-weight:800; font-size:clamp(46px,4.4vw,62px); line-height:1; letter-spacing:-.01em;}
+.pr-cur{font-weight:600; font-size:15px; opacity:.75;}
+.pr-term{display:flex; flex-direction:column; gap:3px; min-height:46px; font-size:14.5px;}
+.pr-term span{opacity:.75;}
+.pr-term strong{font-family:var(--display); font-weight:800; color:var(--acid);}
+[data-theme="light"] .pr-card:not(.is-featured) .pr-term strong{color:var(--ink); background:var(--acid); align-self:flex-start; padding:1px 8px; border-radius:6px;}
+.pr-card.is-featured .pr-term strong{color:var(--ink); background:rgba(13,13,13,.1); align-self:flex-start; padding:1px 8px; border-radius:6px;}
+.pr-items{list-style:none; display:flex; flex-direction:column; gap:11px; padding-top:18px; border-top:1.5px solid var(--edge); flex:1;}
+.pr-card.is-featured .pr-items{border-color:rgba(13,13,13,.15);}
+.pr-items li{display:flex; align-items:flex-start; gap:10px; font-weight:500; font-size:15.5px; line-height:1.45;}
+.pr-items li svg{width:20px; height:20px; padding:3px; border-radius:50%; background:var(--acid); color:var(--ink); flex:none; margin-top:1px;}
+.pr-book{justify-content:center; width:100%;}
+.pr-addon{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:26px; font-weight:600; text-align:center;}
+.pr-addon span{display:grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--acid); color:var(--ink); font-family:var(--display); font-weight:800; flex:none;}
+.pr-notes{list-style:none; margin:18px auto 0; max-width:640px; display:flex; flex-direction:column; gap:4px; text-align:center; font-size:13.5px; color:var(--fg-dim);}
+.pr-notes li::before{content:"* ";}
+.pr-cta h2{font-size:clamp(40px,7vw,104px);}
+/* the offer */
+.pr-offer{display:flex; align-items:center; justify-content:center; gap:10px; width:max-content; max-width:100%; margin:0 auto 18px; padding:9px 18px 9px 10px; border-radius:999px; background:var(--magenta); color:var(--ink); font-family:var(--display); font-weight:800; font-size:15px; text-align:center;}
+html[dir="rtl"] .pr-offer{padding:9px 10px 9px 18px; font-size:16px;}
+.pr-offer span{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--ink); color:var(--magenta); flex:none; font-size:15px;}
+.pr-deal{display:flex; align-items:center; gap:10px; margin-bottom:-10px;}
+.pr-deal s{font-family:var(--display); font-weight:700; font-size:19px; opacity:.55; text-decoration-thickness:2px;}
+.pr-off{font-family:var(--display); font-weight:800; font-size:12.5px; padding:3px 9px 1px; border-radius:999px; background:var(--magenta); color:var(--ink);}
+html[dir="rtl"] .pr-off{padding:1px 9px 3px;}
+.pr-card.is-featured .pr-off{background:var(--ink); color:var(--acid);}
+.pr-after{align-self:flex-start; margin-top:-10px; font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.7;}
+html[dir="rtl"] .pr-after{letter-spacing:0; text-transform:none; font-size:13.5px;}
+.pr-platforms{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px; padding:9px 12px; border-radius:14px; background:var(--edge);}
+.pr-platforms span{opacity:.7;}
+.pr-platforms b{font-family:var(--display); font-weight:800;}
+.pr-card.is-featured .pr-platforms{background:rgba(13,13,13,.1);}
+@media (max-width:900px){
+  .pr-grid{grid-template-columns:1fr; max-width:520px; margin-inline:auto; gap:26px;}
+}
+@media (max-width:560px){
+  .pr-switch{width:100%; gap:2px;}
+  .pr-switch button{flex:1; flex-direction:column; gap:3px; padding:9px 4px 8px; font-size:14px;}
+  html[dir="rtl"] .pr-switch button{padding:8px 4px 9px; font-size:15px;}
+  .pr-switch em{font-size:10px;}
+  .pr-switch em.x{display:none;}
+  .pr-card{padding:28px 20px 22px;}
+}

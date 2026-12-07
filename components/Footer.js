@@ -22,6 +22,7 @@ export default function Footer({ settings = {}, lang = 'en' }) {
           <h4>{c.explore}</h4>
           <Link href="/">{t.nav.home}</Link>
           <Link href="/portfolio">{t.nav.portfolio}</Link>
+          <Link href="/price">{t.nav.price}</Link>
           <Link href="/about">{t.nav.about}</Link>
           <Link href="/#services">{nav.services}</Link>
           <Link href="/#process">{nav.process}</Link>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import SiteCursor from './SiteCursor';
 
 const EDITABLE = 'input, textarea, select, [contenteditable="true"]';
@@ -13,10 +14,54 @@ const EDITABLE = 'input, textarea, select, [contenteditable="true"]';
 //    contact form still takes typing, selection and paste. This is a
 //    deterrent only: anyone determined can still screenshot the page or
 //    read the image addresses from the page source.
-//  - the custom cursor.
+//  - the custom cursor;
+//  - analytics: a beacon per page view and per WhatsApp / call / booking
+//    click (app/api/track; no cookies, nothing personal).
 // The admin is outside this component, so none of it applies there.
+function beacon(data) {
+  try {
+    const body = JSON.stringify(data);
+    if (!navigator.sendBeacon?.('/api/track', new Blob([body], { type: 'text/plain' }))) {
+      fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {});
+    }
+  } catch {
+    // never let analytics break the page
+  }
+}
+
 export default function SiteChrome({ children }) {
   const ref = useRef(null);
+  const pathname = usePathname();
+
+  // one page view per route; the first in a tab session is also a "visit"
+  const lastView = useRef('');
+  useEffect(() => {
+    if (lastView.current === pathname) return; // effects run twice in dev
+    lastView.current = pathname;
+    let landing = 0;
+    try {
+      if (!sessionStorage.getItem('kd_v')) {
+        sessionStorage.setItem('kd_v', '1');
+        landing = 1;
+      }
+    } catch {
+      landing = 1;
+    }
+    beacon(landing ? { p: pathname, n: 1, r: document.referrer } : { p: pathname });
+  }, [pathname]);
+
+  // clicks worth knowing about: WhatsApp, phone, and anything marked data-track
+  useEffect(() => {
+    function onClick(e) {
+      const a = e.target instanceof Element && e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href') || '';
+      const name = a.dataset.track || (/wa\.me|whatsapp/i.test(href) ? 'whatsapp' : href.startsWith('tel:') ? 'call' : href.startsWith('mailto:') ? 'email' : '');
+      if (name) beacon({ e: name });
+    }
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
+  }, []);
 
   useEffect(() => {
     const root = ref.current;

@@ -20,6 +20,7 @@ export default function Header({ active, settings = {}, lang = 'en' }) {
       labels={{
         home: t.nav.home,
         portfolio: t.nav.portfolio,
+        price: t.nav.price,
         about: t.nav.about,
         contact: t.nav.contact,
         services: c.nav.services,

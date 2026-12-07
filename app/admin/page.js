@@ -6,6 +6,8 @@ import PortfolioVideo from '@/components/PortfolioVideo';
 import { formatAmount, invoiceTotals, contractTotal } from '@/lib/invoiceMath';
 import ReportsTab from '@/components/admin/ReportsTab';
 import CrmTab from '@/components/admin/CrmTab';
+import PricingTab from '@/components/admin/PricingTab';
+import AnalyticsTab from '@/components/admin/AnalyticsTab';
 import ClientProfile from '@/components/admin/ClientProfile';
 import ImageUpload from '@/components/admin/ImageUpload';
 import BulkPhotoUpload from '@/components/admin/BulkPhotoUpload';
@@ -16,6 +18,7 @@ const CATEGORIES = ['Branding', 'Video', 'Social Media', 'Motion', 'Campaigns'];
 const METHOD_LABELS = { whatsapp: 'WhatsApp', email: 'Email', call: 'Phone call' };
 const TAB_TITLES = {
   overview: 'Overview',
+  analytics: 'Analytics',
   projects: 'Projects',
   clients: 'Clients',
   messages: 'Messages',
@@ -26,11 +29,13 @@ const TAB_TITLES = {
   reports: 'Reports',
   content: 'Content',
   settings: 'Site Content',
+  pricing: 'Prices',
   users: 'Users',
   account: 'My Account',
 };
 const TAB_SUB = {
   overview: 'A quick look at your site at a glance.',
+  analytics: 'Who visits the site, from where, on what — and who taps WhatsApp.',
   projects: 'Case studies shown in the hero gallery and portfolio.',
   clients: 'The brands in the homepage clients bar — each one groups its projects on the site.',
   messages: 'Messages sent from your contact form.',
@@ -41,6 +46,7 @@ const TAB_SUB = {
   reports: 'Monthly performance reports for retainer clients — enter this month’s numbers, preview the 6-page report and export it as a PDF.',
   content: 'The content calendar — plan each post, write its caption and design brief, and export the brief as an image for the designer.',
   settings: 'Edit every piece of text on your homepage, in both languages.',
+  pricing: 'The packages, prices and discounts on the public price page — in both languages.',
   users: 'Add people to the admin and control exactly what each of them can see and edit.',
   account: 'Change your own username and password.',
 };
@@ -75,9 +81,9 @@ function whatsappNumber(phone) {
   return digits;
 }
 
-const TAB_ICONS = { overview: '◎', projects: '▤', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', settings: '✎', users: '☺', account: '⚿' };
+const TAB_ICONS = { overview: '◎', analytics: '◔', projects: '▤', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', settings: '✎', pricing: '£', users: '☺', account: '⚿' };
 // each section's colour: its icon in the sidebar when it's the open one
-const TAB_COLORS = { overview: 'var(--acid)', projects: 'var(--tangerine)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', users: 'var(--violet)', account: 'var(--acid)' };
+const TAB_COLORS = { overview: 'var(--acid)', analytics: 'var(--aqua)', projects: 'var(--tangerine)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', pricing: 'var(--acid)', users: 'var(--violet)', account: 'var(--acid)' };
 // the colour cards' and folders' brand characters, in turn
 const BLOCK_FACES = ['02', '07', '05', '09', '03', '04', '01', '08', '10', '06'];
 // What the search box looks through: the visible tab's own records.
@@ -94,10 +100,10 @@ const TAB_GROUPS = [
   { label: 'Manage', tabs: ['overview', 'crm', 'projects', 'clients', 'messages'] },
   { label: 'Content', tabs: ['content'] },
   { label: 'Documents', tabs: ['invoices', 'plans', 'contracts'] },
-  { label: 'Reports', tabs: ['reports'] },
-  { label: 'Configure', tabs: ['settings'] },
+  { label: 'Reports', tabs: ['analytics', 'reports'] },
+  { label: 'Configure', tabs: ['settings', 'pricing'] },
 ];
-const TAB_PERMISSION_KEY = {};
+const TAB_PERMISSION_KEY = { pricing: 'settings', analytics: 'reports' };
 const PERMISSION_LABELS = { projects: 'Projects', clients: 'Clients', messages: 'Messages', crm: 'CRM (leads)', invoices: 'Invoices', plans: 'Plans', contracts: 'Contracts', reports: 'Reports', content: 'Content calendar', settings: 'Site Content' };
 const PERMISSIONS = Object.keys(PERMISSION_LABELS);
 const EMPTY_PERMISSIONS = Object.fromEntries(PERMISSIONS.map((p) => [p, false]));
@@ -1228,6 +1234,7 @@ export default function AdminPage() {
     plans: { label: '+ New plan', onClick: () => openPlanModal(null) },
     contracts: { label: `+ New ${contractView === 'team' ? 'team' : 'client'} contract`, onClick: () => openContractModal(null) },
     settings: { label: 'Save changes', form: 'settings-form' },
+    pricing: { label: 'Save prices', form: 'pricing-form' },
     users: isOwner ? { label: '+ Add user', onClick: () => openUserModal(null) } : null,
     account: { label: 'Save changes', form: 'account-form' },
   };
@@ -2125,6 +2132,9 @@ export default function AdminPage() {
               rather than threading another dozen useState hooks through this
               already-2000+-line file — see components/admin/ReportsTab.js. */}
           {tab === 'reports' && <ReportsTab />}
+
+          {tab === 'pricing' && permissions.settings && <PricingTab />}
+          {tab === 'analytics' && permissions.reports && <AnalyticsTab />}
 
           {tab === 'crm' && (
             <CrmTab
