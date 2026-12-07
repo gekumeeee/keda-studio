@@ -39,6 +39,7 @@ export default function NavBar({ active, lang, labels, socials }) {
   const pages = [
     { href: '/', key: 'home', label: labels.home },
     { href: '/portfolio', key: 'portfolio', label: labels.portfolio },
+    { href: '/web', key: 'web', label: labels.web },
     { href: '/price', key: 'price', label: labels.price },
     { href: '/about', key: 'about', label: labels.about },
   ];

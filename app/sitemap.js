@@ -7,6 +7,7 @@ import { SITE_URL, PUBLIC_ROUTES } from '@/lib/site';
 const PRIORITY = {
   '': 1,
   '/portfolio': 0.9,
+  '/web': 0.9,
   '/price': 0.9,
   '/contact': 0.8,
   '/about': 0.7,

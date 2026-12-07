@@ -20,7 +20,7 @@ const LOOKS = [
   { c: 'var(--magenta)', fg: 'var(--ink)', face: '07', r: '14deg' },
 ];
 
-const PAGE_NAMES = { '/': 'Home', '/portfolio': 'Portfolio', '/about': 'About', '/contact': 'Contact', '/price': 'Prices' };
+const PAGE_NAMES = { '/': 'Home', '/portfolio': 'Portfolio', '/about': 'About', '/contact': 'Contact', '/price': 'Prices', '/web': 'Websites', '/other': 'Other links' };
 const DEVICE_NAMES = { mobile: 'Mobile', desktop: 'Computer', tablet: 'Tablet' };
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -43,6 +43,8 @@ function eventName(key) {
   const [kind, detail] = key.split(':');
   if (kind === 'book') return `Book package · ${detail}`;
   if (kind === 'whatsapp') return detail === 'price' ? 'WhatsApp · price page button' : 'WhatsApp button';
+  if (kind === 'site') return `Opened a site · ${detail}`;
+  if (kind === 'web') return 'Web page · start project';
   if (kind === 'call') return 'Phone call';
   if (kind === 'email') return 'Email';
   return key;

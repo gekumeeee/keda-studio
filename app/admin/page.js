@@ -8,6 +8,7 @@ import ReportsTab from '@/components/admin/ReportsTab';
 import CrmTab from '@/components/admin/CrmTab';
 import PricingTab from '@/components/admin/PricingTab';
 import AnalyticsTab from '@/components/admin/AnalyticsTab';
+import WebsitesTab from '@/components/admin/WebsitesTab';
 import ClientProfile from '@/components/admin/ClientProfile';
 import ImageUpload from '@/components/admin/ImageUpload';
 import Field from '@/components/admin/Field';
@@ -21,6 +22,7 @@ const TAB_TITLES = {
   overview: 'Overview',
   analytics: 'Analytics',
   projects: 'Projects',
+  websites: 'Websites',
   clients: 'Clients',
   messages: 'Messages',
   crm: 'CRM',
@@ -38,6 +40,7 @@ const TAB_SUB = {
   overview: 'A quick look at your site at a glance.',
   analytics: 'Who visits the site, from where, on what — and who taps WhatsApp.',
   projects: 'Case studies shown in the hero gallery and portfolio.',
+  websites: 'Sites and platforms you built — shown on the /web page with their live links.',
   clients: 'The brands in the homepage clients bar — each one groups its projects on the site.',
   messages: 'Messages sent from your contact form.',
   crm: 'Every lead from first contact to signed client — drag them along the pipeline and never miss a follow-up.',
@@ -82,9 +85,9 @@ function whatsappNumber(phone) {
   return digits;
 }
 
-const TAB_ICONS = { overview: '◎', analytics: '◔', projects: '▤', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', settings: '✎', pricing: '£', users: '☺', account: '⚿' };
+const TAB_ICONS = { overview: '◎', analytics: '◔', projects: '▤', websites: '⌘', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', settings: '✎', pricing: '£', users: '☺', account: '⚿' };
 // each section's colour: its icon in the sidebar when it's the open one
-const TAB_COLORS = { overview: 'var(--acid)', analytics: 'var(--aqua)', projects: 'var(--tangerine)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', pricing: 'var(--acid)', users: 'var(--violet)', account: 'var(--acid)' };
+const TAB_COLORS = { overview: 'var(--acid)', analytics: 'var(--aqua)', projects: 'var(--tangerine)', websites: 'var(--magenta)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', pricing: 'var(--acid)', users: 'var(--violet)', account: 'var(--acid)' };
 // the colour cards' and folders' brand characters, in turn
 const BLOCK_FACES = ['02', '07', '05', '09', '03', '04', '01', '08', '10', '06'];
 // What the search box looks through: the visible tab's own records.
@@ -98,13 +101,13 @@ function matches(query, ...fields) {
 // has no key here — it's always shown to any logged-in user. 'users' isn't
 // permission-based at all (owner-only, checked separately from `permissions`).
 const TAB_GROUPS = [
-  { label: 'Manage', tabs: ['overview', 'crm', 'projects', 'clients', 'messages'] },
+  { label: 'Manage', tabs: ['overview', 'crm', 'projects', 'websites', 'clients', 'messages'] },
   { label: 'Content', tabs: ['content'] },
   { label: 'Documents', tabs: ['invoices', 'plans', 'contracts'] },
   { label: 'Reports', tabs: ['analytics', 'reports'] },
   { label: 'Configure', tabs: ['settings', 'pricing'] },
 ];
-const TAB_PERMISSION_KEY = { pricing: 'settings', analytics: 'reports' };
+const TAB_PERMISSION_KEY = { pricing: 'settings', analytics: 'reports', websites: 'projects' };
 const PERMISSION_LABELS = { projects: 'Projects', clients: 'Clients', messages: 'Messages', crm: 'CRM (leads)', invoices: 'Invoices', plans: 'Plans', contracts: 'Contracts', reports: 'Reports', content: 'Content calendar', settings: 'Site Content' };
 const PERMISSIONS = Object.keys(PERMISSION_LABELS);
 const EMPTY_PERMISSIONS = Object.fromEntries(PERMISSIONS.map((p) => [p, false]));
@@ -1228,6 +1231,7 @@ export default function AdminPage() {
     contracts: { label: `+ New ${contractView === 'team' ? 'team' : 'client'} contract`, onClick: () => openContractModal(null) },
     settings: { label: 'Save changes', form: 'settings-form' },
     pricing: { label: 'Save prices', form: 'pricing-form' },
+    websites: { label: 'Save websites', form: 'websites-form' },
     users: isOwner ? { label: '+ Add user', onClick: () => openUserModal(null) } : null,
     account: { label: 'Save changes', form: 'account-form' },
   };
@@ -2129,6 +2133,7 @@ export default function AdminPage() {
 
           {tab === 'pricing' && permissions.settings && <PricingTab />}
           {tab === 'analytics' && permissions.reports && <AnalyticsTab />}
+          {tab === 'websites' && permissions.projects && <WebsitesTab />}
 
           {tab === 'crm' && (
             <CrmTab
