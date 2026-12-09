@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node prompt-lab/build.mjs",
     "dev": "next dev",
+    "prebuild": "node prompt-lab/build.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

@@ -24,6 +24,12 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // the Prompt Lab is plain browser script concatenated into one page by
+    // prompt-lab/build.mjs, not part of the Next app's module graph
+    "prompt-lab/src/**",
+    "lib/promptLab.generated.js",
+    // agent worktrees made while working on the site
+    ".claude/**",
   ]),
 ]);
 

@@ -13,7 +13,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/api/', '/report-template/'],
+        disallow: ['/admin', '/api/', '/report-template/', '/prompt-lab'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

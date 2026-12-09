@@ -31,6 +31,7 @@ const TAB_TITLES = {
   contracts: 'Contracts',
   reports: 'Reports',
   content: 'Content',
+  promptlab: 'Prompt Lab',
   settings: 'Site Content',
   pricing: 'Prices',
   users: 'Users',
@@ -85,9 +86,9 @@ function whatsappNumber(phone) {
   return digits;
 }
 
-const TAB_ICONS = { overview: '◎', analytics: '◔', projects: '▤', websites: '⌘', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', settings: '✎', pricing: '£', users: '☺', account: '⚿' };
+const TAB_ICONS = { overview: '◎', analytics: '◔', projects: '▤', websites: '⌘', clients: '❏', messages: '✉', crm: '⇉', invoices: '▥', plans: '¤', contracts: '§', reports: '◨', content: '✦', promptlab: '✺', settings: '✎', pricing: '£', users: '☺', account: '⚿' };
 // each section's colour: its icon in the sidebar when it's the open one
-const TAB_COLORS = { overview: 'var(--acid)', analytics: 'var(--aqua)', projects: 'var(--tangerine)', websites: 'var(--magenta)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', pricing: 'var(--acid)', users: 'var(--violet)', account: 'var(--acid)' };
+const TAB_COLORS = { overview: 'var(--acid)', analytics: 'var(--aqua)', projects: 'var(--tangerine)', websites: 'var(--magenta)', clients: 'var(--aqua)', messages: 'var(--magenta)', crm: 'var(--cobalt)', content: 'var(--violet)', promptlab: 'var(--acid)', invoices: 'var(--acid)', plans: 'var(--aqua)', contracts: 'var(--tangerine)', reports: 'var(--cobalt)', settings: 'var(--magenta)', pricing: 'var(--acid)', users: 'var(--violet)', account: 'var(--acid)' };
 // the colour cards' and folders' brand characters, in turn
 const BLOCK_FACES = ['02', '07', '05', '09', '03', '04', '01', '08', '10', '06'];
 // What the search box looks through: the visible tab's own records.
@@ -102,12 +103,14 @@ function matches(query, ...fields) {
 // permission-based at all (owner-only, checked separately from `permissions`).
 const TAB_GROUPS = [
   { label: 'Manage', tabs: ['overview', 'crm', 'projects', 'websites', 'clients', 'messages'] },
-  { label: 'Content', tabs: ['content'] },
+  { label: 'Content', tabs: ['content', 'promptlab'] },
   { label: 'Documents', tabs: ['invoices', 'plans', 'contracts'] },
   { label: 'Reports', tabs: ['analytics', 'reports'] },
   { label: 'Configure', tabs: ['settings', 'pricing'] },
 ];
-const TAB_PERMISSION_KEY = { pricing: 'settings', analytics: 'reports', websites: 'projects' };
+// tabs that are whole pages of their own, opened in a new browser tab
+const EXTERNAL_TABS = { content: '/admin/content', promptlab: '/prompt-lab' };
+const TAB_PERMISSION_KEY = { promptlab: 'content', pricing: 'settings', analytics: 'reports', websites: 'projects' };
 const PERMISSION_LABELS = { projects: 'Projects', clients: 'Clients', messages: 'Messages', crm: 'CRM (leads)', invoices: 'Invoices', plans: 'Plans', contracts: 'Contracts', reports: 'Reports', content: 'Content calendar', settings: 'Site Content' };
 const PERMISSIONS = Object.keys(PERMISSION_LABELS);
 const EMPTY_PERMISSIONS = Object.fromEntries(PERMISSIONS.map((p) => [p, false]));
@@ -1251,9 +1254,9 @@ export default function AdminPage() {
               {visibleGroups.map((group) => (
                 <div className="side-group" key={group.label}>
                   <div className="side-group-label">{group.label}</div>
-                  {group.tabs.map((key) => (key === 'content' ? (
-                    // the content plan is a page of its own, in a new browser tab
-                    <a key={key} className="side-link" href="/admin/content" target="_blank" rel="noopener" style={{ '--c': TAB_COLORS[key] }}>
+                  {group.tabs.map((key) => (EXTERNAL_TABS[key] ? (
+                    // the content plan and the prompt lab are pages of their own, in a new browser tab
+                    <a key={key} className="side-link" href={EXTERNAL_TABS[key]} target="_blank" rel="noopener" style={{ '--c': TAB_COLORS[key] }}>
                       <span className="side-icon">{TAB_ICONS[key]}</span>
                       {TAB_TITLES[key]}
                       <span className="side-external" aria-hidden="true">↗</span>
