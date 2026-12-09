@@ -3,7 +3,7 @@
    ===================================================================== */
 const S={q:'',subject:'other',purposes:[],dir:'mix',bold:'bold',page:0,aiIdeas:[],aiLoading:false,reqId:0,
  idea:null,customText:'',theme:'default',outfit:'',prop:'',pose:'',expr:'',light:'',details:[],palette:'burg',
- format:'45',lens:'35',angle:'eye',grade:'gold',framing:'close',side:'front',place:'center',fg:true,camOpen:true,look:'cine',lookTouched:false,space:true,outfmt:'nb',improved:'',queried:false,draft:'',showOrig:false,
+ format:'45',lens:'35',angle:'eye',grade:'pal',framing:'close',side:'front',place:'center',fg:true,camOpen:true,look:'cine',lookTouched:false,space:true,outfmt:'nb',improved:'',queried:false,draft:'',showOrig:false,
  ui:{acc:{look:true,person:false,cam:false,place:false},tab:'prompt',lib:'saved'},caption:null};
 const $=id=>document.getElementById(id);
 const by=(a,id)=>a.find(x=>x.id===id)||a[0];

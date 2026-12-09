@@ -90,36 +90,37 @@ function makeNB(p){
   const I=S.idea,cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s,PL=personaLines(),comp=p.comp,two=comp&&S.compRef&&COMP_HUMAN.includes(S.comp);
   const pose=cap(p.pose)+(p.propLine?', '+p.propLine:'');
   const narrative=[
-    'A photorealistic '+p.fmt.l+' social-media poster photograph, like a real photo composited by a top retoucher, not AI-looking.',
+    'A photorealistic '+p.fmt.l+' movie-poster key art portrait for an Egyptian teacher, shot and retouched like a big-budget film campaign, not AI-looking.',
     'Use the person in image 1 as the exact subject: keep the same face, identity, skin tone, hair and facial hair; do not beautify or change the features.',
-    p.fr+', '+S.expr+', looking straight into the lens. '+pose+'.',
-    p.outfit?'Wearing '+p.outfit+'.':'',
+    p.fr+'. '+(S.side==='side'?'A strong side profile looking ahead into the distance, a calm determined expression. ':cap(S.expr)+', looking straight into the lens. ')+pose+'.',
+    p.outfit?'Wearing '+p.outfit+', simple and real, darker than the face so the face wins.':'',
     PL.join(' '),
     comp?'With '+comp.en+(two?', using the person in image 2 as their exact identity':'')+'; the teacher stays the clear hero in front.':'',
-    'Setting: '+p.scene+'.',
-    S.details.length?'Details: '+S.details.join('; ')+'.':'',
-    'Shot on a '+p.lens+' lens at '+p.ang+', '+p.side.en+', '+p.persp+(S.fg?', one soft blurred object very close to the lens':'')+', shallow depth of field.',
-    'Lighting: '+S.light+'; the face is the brightest area, clean exposure.',
-    'Color palette: '+p.pal.en+', graded with '+p.gr+', clean natural skin tones.',
+    'Concept: '+p.scene+'. The hero element is sharp, physically believable and lit, and it throws its own light onto the face.',
+    S.details.length?'Atmosphere: '+S.details.join('; ')+'.':'',
+    'Shot on a '+p.lens+' lens at '+p.ang+', '+p.side.en+', '+p.persp+(S.fg?', one element blurred very close to the lens in the foreground':'')+', shallow depth of field, the background melting into smoke, haze and bokeh.',
+    'Lighting: '+S.light+'.',
+    'Color: '+p.pal.en+', graded with '+p.gr+', a bold cinematic grade with deep blacks and glowing highlights, natural skin tones.',
     p.look.en,
-    S.space?'Keep the lower third calm and uncluttered for a title added later.':'',
+    'Finish: high-end commercial retouching with dodge and burn, crisp micro-contrast, visible pores and beard hair, sharp glossy eyes, subtle film grain.',
+    S.space?'The lower quarter fades darker and calmer for a big title added later, and the top corners stay clean.':'',
     'Absolutely no text, letters, numbers, logos or watermarks anywhere in the image.'
   ].filter(Boolean).join(' ');
   const J={
     model:'Nano Banana (Gemini 2.5 Flash Image)',
-    task:'Create a new poster image that places the person from the reference image into the scene below.',
+    task:'Create a movie-poster key art portrait of the person from the reference image, built around the concept below.',
     reference_images:Object.assign({image_1:'the teacher: keep exact face, identity, skin tone, hair and facial hair'},two?{image_2:'the second person: keep exact face and identity'}:{}),
-    output:{aspect_ratio:p.fmt.l,size:p.fmt.px,quality:'ultra realistic, 4K detail, natural skin texture with pores'},
+    output:{aspect_ratio:p.fmt.l,size:p.fmt.px,quality:'ultra realistic movie-poster key art, 4K detail, high-end retouch, natural skin texture with pores'},
     prompt:narrative,
     subject:{framing:p.fr,expression:S.expr,pose:pose,outfit:p.outfit||undefined,notes:PL.length?PL.join(' '):undefined},
     second_character:comp?{who:comp.en,reference:two?'image_2':'generated, believable, not a celebrity'}:undefined,
     scene:{setting:p.scene,details:S.details.length?S.details:undefined,mood:I.d},
     camera:{lens:p.lens,angle:p.ang,position:p.side.en,placement:p.place.en,perspective:p.persp,foreground_blur:S.fg,depth_of_field:'shallow'},
-    lighting:{setup:S.light,rule:'key + fill + rim light, the face is the brightest area'},
+    lighting:{setup:S.light,rule:'sculpting side key + strong colored rim, the hero element lights the face, deep shadows but a readable face'},
     color:{palette:p.pal.en,hex:p.pal.c,balance:'60% / 30% / 10% accent',grading:p.gr},
-    composition:S.space?'calm empty lower third for a title added later':'full frame',
-    constraints:['no text, letters, numbers, logos or watermarks','keep the real face exactly','natural hands with five fingers','no plastic skin or over-glow'],
-    negative:'text, typography, logo, watermark, distorted face, changed identity, extra fingers, plastic skin, over-smoothing, cartoon, CGI look'
+    composition:S.space?'the face is the poster; the lower quarter darker and calm for a big title added later, top corners clean':'the face is the poster, full frame',
+    constraints:['no text, letters, numbers, logos or watermarks','keep the real face exactly','natural hands with five fingers','no plastic skin','simple real clothes, no costume unless it is the concept'],
+    negative:'text, typography, logo, watermark, distorted face, changed identity, wide-angle face distortion, extra fingers, plastic skin, over-smoothing, flat lighting, busy cluttered set, lab coat, hi-vis vest, suit and tie, cartoon, CGI look, blood, gore'
   };
   return JSON.stringify(J,null,2);
 }
@@ -155,16 +156,16 @@ function makePrompt(fmt){
     const roles=pal=>{const c=(pal.c||[]);return c.length>=3?'The first color dominates about 60% of the image, the second about 30%, and the accent only about 10%. ':'';};
     const detList=S.details.length?S.details.map(d=>'  • '+d).join('\n'):'';
     out=[
-     'Create a photorealistic social-media poster, '+p.fmt.l+' ('+p.fmt.px+'): a real photo of the person composited by a professional retoucher into one cinematic scene. Natural skin texture with pores, real fabric, believable light, no plastic smoothing, no excessive glow.',
-     'SUBJECT\n- Identity: use the attached photo as the exact face reference and keep the real features, hair and facial hair if any.\n- Framing: '+p.fr+', looking into the lens.\n- Expression: '+S.expr+'.\n- Pose and action (seen from the chest up): '+p.pose.charAt(0).toUpperCase()+p.pose.slice(1)+(p.propLine?', '+p.propLine:'')+'. The hands and the prop stay visible in the lower foreground, large and sharp.'+(p.outfit?'\n- Outfit: '+p.outfit+'.':'')+(PL.length?'\n- '+PL.join('\n- '):'')+(p.comp?'\n- Second character: '+p.comp.en+'.'+(S.compRef&&COMP_HUMAN.includes(S.comp)?' Use the second attached photo as the exact face and identity of this person.':' A believable photoreal person or character, not a celebrity.')+' The teacher stays the clear hero in front.':''),
-     'SCENE\n- Concept: '+p.scene+'.'+(p.cues?'\n- Subtle cues of the subject: '+p.cues+'.':'')+(detList?'\n- Details:\n'+detList:'')+'\n- Depth: the person sharp against a rich background, shallow depth of field.',
+     'Create a photorealistic movie-poster key art portrait, '+p.fmt.l+' ('+p.fmt.px+'), for an Egyptian teacher: the face is the poster, one hero element carries the idea, an atmospheric cinematic background, retouched like a big-budget film campaign. Natural skin texture with pores, real fabric, believable light, no plastic smoothing.',
+     'SUBJECT\n- Identity: use the attached photo as the exact face reference and keep the real features, hair and facial hair if any.\n- Framing: '+p.fr+(S.side==='side'?', a strong side profile looking ahead.':', looking into the lens.')+'\n- Expression: '+(S.side==='side'?'a calm determined expression, eyes looking ahead':S.expr)+'.\n- Pose and action: '+p.pose.charAt(0).toUpperCase()+p.pose.slice(1)+(p.propLine?', '+p.propLine:'')+'. The hero element stays sharp, lit and clearly readable.'+(p.outfit?'\n- Outfit: '+p.outfit+'.':'')+(PL.length?'\n- '+PL.join('\n- '):'')+(p.comp?'\n- Second character: '+p.comp.en+'.'+(S.compRef&&COMP_HUMAN.includes(S.comp)?' Use the second attached photo as the exact face and identity of this person.':' A believable photoreal person or character, not a celebrity.')+' The teacher stays the clear hero in front.':''),
+     'SCENE\n- Concept: '+p.scene+'.'+(p.cues?'\n- Subtle cues of the subject: '+p.cues+'.':'')+(detList?'\n- Details:\n'+detList:'')+'\n- Depth: the face razor sharp, the background an atmosphere of smoke, haze, particles and bokeh, shallow depth of field.',
      'COLORS\n- Palette: '+p.pal.en+'. '+roles(p.pal)+'The outfit and the props echo the palette.\n- Grade: '+p.gr+', one cohesive grade, clean skin tones with no color cast.',
      'LIGHT\n- '+S.light+'.\n- The face is the brightest area, clean exposure, soft vignette toward the face, no muddy shadows.',
      'CAMERA\n- Lens: '+p.lens+'.\n- Angle: '+p.ang+'.\n- Camera position: '+p.side.en+'.\n- Placement in the frame: '+p.place.en+'.\n- Perspective: '+p.persp+'.'+(S.fg?'\n- Foreground: one soft blurred object very close to the lens, adding depth.':''),
      'STYLE\n- '+STYLE_REF.replace(/^Style:\s*/,'').trim()+' '+p.look.en,
-     S.space?'LAYOUT\n- The lower third settles into a calm, darker, uncluttered area for a title that will be added later, and the top corners stay quiet.':'',
+     S.space?'LAYOUT\n- The lower quarter fades into a calm, darker area for a big 3D title added later, and the top corners stay clean for logos.':'',
      'STRICTLY NO TEXT: no letters, numbers, logos, watermarks, signs, captions or typography anywhere in the image. Screens, boards and papers show only abstract marks; clock faces use plain tick marks.',
-     'AVOID: any text, distorted face, extra fingers, plastic skin, over-glowing effects, flat background, clutter, muddy colors.'
+     'AVOID: any text, distorted face, wide-angle face distortion, extra fingers, plastic skin, flat lighting, busy cluttered set, costumes like lab coats, hi-vis vests or suits, muddy colors, blood or gore.'
     ].filter(Boolean).join('\n\n');
   }
   return out;
