@@ -185,29 +185,34 @@ async function runAI(fn,btn,where){
   const old=btn?btn.innerHTML:'';
   if(btn){btn.disabled=true;btn.innerHTML='<span class="spin"></span> بيفكر…';}
   statTarget=where||'aiStatus';
-  setStat(statTarget==='rstat'?'Gemini بيحسّن البرومبت…':(statTarget==='cstat'?'Gemini بيكتب الكابشن…':'Gemini بيفكّر في أفكار كريتيف…'),'busy',statTarget);
+  setStat(statTarget==='rstat'?'Gemini بيحسّن البرومبت…':(statTarget==='cstat'?'Gemini بيكتب الكابشن…':'Gemini بيجهّز 4 أفكار…'),'busy',statTarget);
   const target=statTarget;
   try{await fn();setStat('','',target);}
   catch(e){setStat(String(e.message||e),'err',target);}
   finally{if(btn){btn.disabled=false;btn.innerHTML=old;}statTarget=null;}
 }
-/* الأفكار بتتطلب على دفعتين بالتوازي (3 + 3) بتقنيات وزوايا مختلفة،
-   وكل دفعة بتظهر أول ما توصل، بدل ما نستنى الست أفكار مرة واحدة. */
+/* 4 أفكار بس: دفعتين بالتوازي (2 + 2) بتقنيات وزوايا مختلفة. كل فكرة
+   بتظهر أول ما توصل، ولحد ما الأربعة يخلصوا الصفحة بتوضّح اللي جهز واللي
+   لسه (S.aiLoading = عدد الدفعات اللي لسه، S.aiGot = الأفكار اللي وصلت). */
 const IDEA_BATCHES=[
   'Use only creative techniques 1 to 4. Choose cameras only from: classic, hero, reach, selfie, low.',
   'Use only creative techniques 5 to 8. Choose cameras only from: tele, top, frame, seated, pov, dutch.'
 ];
+const IDEAS_TOTAL=4;
 function autoIdeas(more){
   const id=++S.reqId,old=more?S.aiIdeas:S.aiIdeas.filter(x=>x.orig);
   let got=[],pending=IDEA_BATCHES.length;
-  S.aiLoading=pending;renderIdeas();
-  const show=()=>{S.aiIdeas=old.filter(x=>x.orig).concat(got,old.filter(x=>!x.orig));S.page=0;};
+  S.aiLoading=pending;S.aiGot=0;S.page=0;renderIdeas();
+  const show=()=>{S.aiIdeas=old.filter(x=>x.orig).concat(got,old.filter(x=>!x.orig));S.aiGot=got.length;S.page=0;};
   return runAI(async()=>{
-    const res=await Promise.allSettled(IDEA_BATCHES.map(extra=>aiIdeas(3,extra).then(fresh=>{
+    const per=IDEAS_TOTAL/IDEA_BATCHES.length;
+    const res=await Promise.allSettled(IDEA_BATCHES.map(extra=>aiIdeas(per,extra).then(fresh=>{
       if(id!==S.reqId)return;
-      got=got.concat(fresh);show();
+      got=got.concat(fresh.slice(0,per));show();
     }).finally(()=>{if(id===S.reqId){S.aiLoading=--pending;renderIdeas();}})));
-    if(id===S.reqId&&!got.length){const f=res.find(x=>x.status==='rejected');if(f)throw f.reason;}
+    if(id!==S.reqId)return;
+    if(!got.length){const f=res.find(x=>x.status==='rejected');if(f)throw f.reason;}
+    toast(got.length>=IDEAS_TOTAL?'الأربع أفكار جاهزين ✓':`جهز ${got.length} من ${IDEAS_TOTAL}`);
   },null,'aiStatus');
 }
 function autoImproveOn(){return store.get('gauto','1')==='1';}

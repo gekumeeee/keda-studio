@@ -27,7 +27,17 @@ function ideaCard(i,k){
 function renderIdeas(){
   $('ideasBox').hidden=!S.queried;if(!S.queried)return;
   const L=pageIdeas();
-  $('ideas').innerHTML='<div class="skel"></div>'.repeat(S.aiLoading?Math.min(2,Number(S.aiLoading)||2):0)+L.map(ideaCard).join('');
+  if(S.aiLoading){
+    // لسه بتتعمل: الجاهز يظهر كارت عليه «جاهزة»، والباقي مكانه محجوز ومكتوب إنه لسه
+    const total=IDEAS_TOTAL,ready=Math.min(total,S.aiIdeas.filter(x=>x.orig).length+(S.aiGot||0));
+    const slots=Array.from({length:total},(_,k)=>k<ready
+      ?ideaCard(L[k],k).replace('class="idea','class="idea fresh')
+      :`<div class="slot" style="--i:${k}"><span class="spin"></span><b>فكرة ${k+1}</b><small>لسه بتتعمل…</small></div>`);
+    const dots=Array.from({length:total},(_,k)=>`<i class="${k<ready?'on':''}">${k<ready?'✓':k+1}</i>`).join('');
+    $('ideas').innerHTML=`<div class="prog" role="status"><div class="prog-top"><b>${ready?`جهز ${ready} من ${total}`:'بنجهّز 4 أفكار…'}</b><span class="prog-dots">${dots}</span></div><div class="prog-bar"><span style="width:${(ready/total)*100}%"></span></div></div>`+slots.join('');
+    return;
+  }
+  $('ideas').innerHTML=L.map(ideaCard).join('');
 }
 /* ---------- البرومبت والزاوية ---------- */
 function renderDetails(){

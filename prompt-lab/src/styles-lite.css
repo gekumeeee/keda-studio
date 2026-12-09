@@ -119,3 +119,19 @@ body.lite .pill:hover{border-color:var(--lime)}
 .lite .brand svg{filter:drop-shadow(0 3px 0 var(--mg))}
 .lite .lh h2:before{background:var(--mg)}
 .lite .ekey{box-shadow:0 .09em 0 var(--lime2),0 .16em 0 #000,.12em .2em 0 var(--mg)}
+
+/* التقدّم وهي بتتعمل: شريط + 4 نقط، والفكرة اللي جهزت عليها «جاهزة» */
+.prog{grid-column:1/-1;background:#181818;border:2px solid #262626;border-radius:18px;padding:12px 14px}
+.prog-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.prog-top b{font-family:var(--ar);font-weight:800;font-size:15px}
+.prog-dots{display:flex;gap:6px}
+.prog-dots i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;background:#222;color:var(--dim);border:1.5px solid #333;transition:background .3s,color .3s,border-color .3s}
+.prog-dots i.on{background:var(--lime);color:var(--k);border-color:var(--lime);animation:pop .45s var(--spring)}
+.prog-bar{height:6px;border-radius:99px;background:#262626;overflow:hidden}
+.prog-bar span{display:block;height:100%;background:var(--lime);border-radius:inherit;transition:width .5s var(--ease)}
+.slot{min-height:132px;border-radius:var(--r2);border:1.5px dashed #333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--dim);background:linear-gradient(90deg,#161616 0%,#202020 50%,#161616 100%);background-size:200% 100%;animation:shim 1.4s linear infinite}
+.slot b{font-family:var(--ar);font-size:15px;color:var(--paper)}
+.slot small{font-size:12.5px}
+.idea.fresh{animation:cardIn .5s var(--spring) both;border-color:var(--lime)}
+.idea.fresh:after{content:"✓ جاهزة";position:absolute;top:12px;inset-inline-end:12px;background:var(--lime);color:var(--k);font-weight:800;font-size:11.5px;border-radius:99px;padding:3px 9px;animation:pop .45s var(--spring)}
+.slot .spin{width:18px;height:18px;border-radius:50%;border:2px solid var(--lime);border-top-color:transparent;animation:spin .7s linear infinite}
