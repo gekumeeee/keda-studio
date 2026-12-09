@@ -177,7 +177,11 @@ export default function PricingTab() {
                     <Ed className="pe-name" dir={dir} value={t(plan.name)} onChange={(val) => setPlanL(i, 'name', val)} placeholder="Package name" />
                     <div className="pe-deal">
                       <span className="pe-was">
-                        <Ed inputMode="numeric" value={plan.separate} onChange={(val) => setPlan(i, { separate: val })} label="Price before the discount" />
+                        {plan.includes ? (
+                          <b className="pe-computed" title="Worked out from this package's contents at the single-service prices">{fmtNum(plan.separate)}</b>
+                        ) : (
+                          <Ed inputMode="numeric" value={plan.separate} onChange={(val) => setPlan(i, { separate: val })} label="Price before the discount" />
+                        )}
                         <small>{v.cur}</small>
                       </span>
                       {v.pct ? <span className="pe-off">{v.pct}</span> : <span className="pe-note">price before the discount</span>}

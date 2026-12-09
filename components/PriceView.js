@@ -4,11 +4,12 @@ import PageHead, { splitTitle } from './site/PageHead';
 import BlockStrip from './site/BlockStrip';
 import Faq from './site/Faq';
 import PricingPlans from './site/PricingPlans';
+import BuildPackage from './site/BuildPackage';
 import { pick } from '@/lib/i18n';
 import { whatsappLink } from '@/lib/pricing';
 
 // The price page: the packages with a term switch, the small print, the FAQ
-// and a WhatsApp call to action. Everything on it comes from the pricing
+// "build your package", and a WhatsApp call to action. Everything on it comes from the pricing
 // content (lib/pricing.js defaults, edited in the admin's Prices tab).
 export default function PriceView({ settings, pricing, lang = 'en' }) {
   const [line1, line2] = splitTitle(pick(pricing.heading, lang));
@@ -34,6 +35,8 @@ export default function PriceView({ settings, pricing, lang = 'en' }) {
             ) : null}
           </div>
         </section>
+
+        <BuildPackage pricing={pricing} lang={lang} />
 
         {faq.length ? (
           <section className="sec" id="faq" style={{ paddingTop: 0 }}>

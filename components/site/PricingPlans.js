@@ -47,7 +47,7 @@ export default function PricingPlans({ pricing, lang }) {
           const items = plan.items[lang] || [];
           const href = whatsappLink(pricing.whatsapp, v.message);
           return (
-            <article className={`pr-card rv${plan.featured ? ' is-featured' : ''}`} style={{ '--d': `${i * 0.07}s` }} key={plan.id}>
+            <article id={`plan-${plan.id}`} className={`pr-card rv${plan.featured ? ' is-featured' : ''}`} style={{ '--d': `${i * 0.07}s` }} key={plan.id}>
               {pick(plan.badge, lang) ? <span className="pr-badge">{plan.featured ? '★ ' : ''}{pick(plan.badge, lang)}</span> : null}
               <h3 className="d">{pick(plan.name, lang)}</h3>
               {v.pct ? (
