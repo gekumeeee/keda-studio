@@ -90,20 +90,20 @@ function makeNB(p){
   const I=S.idea,cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s,PL=personaLines(),comp=p.comp,two=comp&&S.compRef&&COMP_HUMAN.includes(S.comp);
   const pose=cap(p.pose)+(p.propLine?', '+p.propLine:'');
   const narrative=[
-    'A photorealistic '+p.fmt.l+' movie-poster key art portrait for an Egyptian teacher, shot and retouched like a big-budget film campaign, not AI-looking.',
+    'A photorealistic '+p.fmt.l+' key art portrait for an Egyptian teacher\'s social media, shot and retouched like a premium campaign, clean and readable as a small thumbnail, not AI-looking.',
     'Use the person in image 1 as the exact subject: keep the same face, identity, skin tone, hair and facial hair; do not beautify or change the features.',
     p.fr+'. '+(S.side==='side'?'A strong side profile looking ahead into the distance, a calm determined expression. ':cap(S.expr)+', looking straight into the lens. ')+pose+'.',
-    p.outfit?'Wearing '+p.outfit+', simple and real, darker than the face so the face wins.':'',
+    p.outfit?'Wearing '+p.outfit+', styled as part of the concept like a film costume designer would, real fabric and texture, toned to the palette.':'',
     PL.join(' '),
     comp?'With '+comp.en+(two?', using the person in image 2 as their exact identity':'')+'; the teacher stays the clear hero in front.':'',
     'Concept: '+p.scene+'. The hero element is sharp, physically believable and lit, and it throws its own light onto the face.',
     S.details.length?'Atmosphere: '+S.details.join('; ')+'.':'',
-    'Shot on a '+p.lens+' lens at '+p.ang+', '+p.side.en+', '+p.persp+(S.fg?', one element blurred very close to the lens in the foreground':'')+', shallow depth of field, the background melting into smoke, haze and bokeh.',
+    'Shot on a '+p.lens+' lens at '+p.ang+', '+p.side.en+', '+p.persp+(S.fg?', one element blurred very close to the lens in the foreground':'')+', shallow depth of field, the background melting into '+(S.look==='bright'?'soft creamy bokeh':'smoke, haze and bokeh')+'.',
     'Lighting: '+S.light+'.',
-    'Color: '+p.pal.en+', graded with '+p.gr+', a bold cinematic grade with deep blacks and glowing highlights, natural skin tones.',
+    'Color: '+p.pal.en+', graded with '+p.gr+', one cohesive grade that fits the mood, natural skin tones.',
     p.look.en,
     'Finish: high-end commercial retouching with dodge and burn, crisp micro-contrast, visible pores and beard hair, sharp glossy eyes, subtle film grain.',
-    S.space?'The lower quarter fades darker and calmer for a big title added later, and the top corners stay clean.':'',
+    S.space?'The lower quarter fades '+(S.look==='bright'?'softer and calmer':'darker and calmer')+' for a big title added later, and the top corners stay clean.':'',
     'Absolutely no text, letters, numbers, logos or watermarks anywhere in the image.'
   ].filter(Boolean).join(' ');
   const J={
@@ -119,8 +119,8 @@ function makeNB(p){
     lighting:{setup:S.light,rule:'sculpting side key + strong colored rim, the hero element lights the face, deep shadows but a readable face'},
     color:{palette:p.pal.en,hex:p.pal.c,balance:'60% / 30% / 10% accent',grading:p.gr},
     composition:S.space?'the face is the poster; the lower quarter darker and calm for a big title added later, top corners clean':'the face is the poster, full frame',
-    constraints:['no text, letters, numbers, logos or watermarks','keep the real face exactly','natural hands with five fingers','no plastic skin','simple real clothes, no costume unless it is the concept'],
-    negative:'text, typography, logo, watermark, distorted face, changed identity, wide-angle face distortion, extra fingers, plastic skin, over-smoothing, flat lighting, busy cluttered set, lab coat, hi-vis vest, suit and tie, cartoon, CGI look, blood, gore'
+    constraints:['no text, letters, numbers, logos or watermarks','keep the real face exactly','natural hands with five fingers','no plastic skin','the outfit is part of the concept, stylish and believable, never a cheap costume'],
+    negative:'text, typography, logo, watermark, distorted face, changed identity, wide-angle face distortion, extra fingers, plastic skin, over-smoothing, flat lighting, busy cluttered set, cheap party costume, generic outfit unrelated to the idea, cartoon, CGI look, blood, gore'
   };
   return JSON.stringify(J,null,2);
 }
@@ -157,7 +157,7 @@ function makePrompt(fmt){
     const detList=S.details.length?S.details.map(d=>'  • '+d).join('\n'):'';
     out=[
      'Create a photorealistic movie-poster key art portrait, '+p.fmt.l+' ('+p.fmt.px+'), for an Egyptian teacher: the face is the poster, one hero element carries the idea, an atmospheric cinematic background, retouched like a big-budget film campaign. Natural skin texture with pores, real fabric, believable light, no plastic smoothing.',
-     'SUBJECT\n- Identity: use the attached photo as the exact face reference and keep the real features, hair and facial hair if any.\n- Framing: '+p.fr+(S.side==='side'?', a strong side profile looking ahead.':', looking into the lens.')+'\n- Expression: '+(S.side==='side'?'a calm determined expression, eyes looking ahead':S.expr)+'.\n- Pose and action: '+p.pose.charAt(0).toUpperCase()+p.pose.slice(1)+(p.propLine?', '+p.propLine:'')+'. The hero element stays sharp, lit and clearly readable.'+(p.outfit?'\n- Outfit: '+p.outfit+'.':'')+(PL.length?'\n- '+PL.join('\n- '):'')+(p.comp?'\n- Second character: '+p.comp.en+'.'+(S.compRef&&COMP_HUMAN.includes(S.comp)?' Use the second attached photo as the exact face and identity of this person.':' A believable photoreal person or character, not a celebrity.')+' The teacher stays the clear hero in front.':''),
+     'SUBJECT\n- Identity: use the attached photo as the exact face reference and keep the real features, hair and facial hair if any.\n- Framing: '+p.fr+(S.side==='side'?', a strong side profile looking ahead.':', looking into the lens.')+'\n- Expression: '+(S.side==='side'?'a calm determined expression, eyes looking ahead':S.expr)+'.\n- Pose and action: '+p.pose.charAt(0).toUpperCase()+p.pose.slice(1)+(p.propLine?', '+p.propLine:'')+'. The hero element stays sharp, lit and clearly readable.'+(p.outfit?'\n- Outfit: '+p.outfit+', styled as part of the concept, real fabric, toned to the palette.':'')+(PL.length?'\n- '+PL.join('\n- '):'')+(p.comp?'\n- Second character: '+p.comp.en+'.'+(S.compRef&&COMP_HUMAN.includes(S.comp)?' Use the second attached photo as the exact face and identity of this person.':' A believable photoreal person or character, not a celebrity.')+' The teacher stays the clear hero in front.':''),
      'SCENE\n- Concept: '+p.scene+'.'+(p.cues?'\n- Subtle cues of the subject: '+p.cues+'.':'')+(detList?'\n- Details:\n'+detList:'')+'\n- Depth: the face razor sharp, the background an atmosphere of smoke, haze, particles and bokeh, shallow depth of field.',
      'COLORS\n- Palette: '+p.pal.en+'. '+roles(p.pal)+'The outfit and the props echo the palette.\n- Grade: '+p.gr+', one cohesive grade, clean skin tones with no color cast.',
      'LIGHT\n- '+S.light+'.\n- The face is the brightest area, clean exposure, soft vignette toward the face, no muddy shadows.',
@@ -165,7 +165,7 @@ function makePrompt(fmt){
      'STYLE\n- '+STYLE_REF.replace(/^Style:\s*/,'').trim()+' '+p.look.en,
      S.space?'LAYOUT\n- The lower quarter fades into a calm, darker area for a big 3D title added later, and the top corners stay clean for logos.':'',
      'STRICTLY NO TEXT: no letters, numbers, logos, watermarks, signs, captions or typography anywhere in the image. Screens, boards and papers show only abstract marks; clock faces use plain tick marks.',
-     'AVOID: any text, distorted face, wide-angle face distortion, extra fingers, plastic skin, flat lighting, busy cluttered set, costumes like lab coats, hi-vis vests or suits, muddy colors, blood or gore.'
+     'AVOID: any text, distorted face, wide-angle face distortion, extra fingers, plastic skin, flat lighting, busy cluttered set, cheap party costumes, an outfit unrelated to the idea, muddy colors, blood or gore.'
     ].filter(Boolean).join('\n\n');
   }
   return out;

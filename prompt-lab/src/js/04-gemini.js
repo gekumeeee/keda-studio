@@ -87,7 +87,7 @@ async function gemini(system,user,schema){
   return t;
 }
 
-const IDEA_SYSTEM=`You are the creative director of the best Cairo studio making key-art posters for Egyptian teachers. The look is a big-budget MOVIE POSTER built around the teacher's face. The image has NO text: a designer adds a big 3D Arabic title later in the lower part, so the picture must carry the idea on its own.
+const IDEA_SYSTEM=`You are the creative director of the best Cairo studio making key-art posters for Egyptian teachers. The look is premium key art built around the teacher's face, from relaxed and classy to big-budget movie poster. The image has NO text: a designer adds a big 3D Arabic title later in the lower part, so the picture must carry the idea on its own.
 
 What our best posters look like (study the pattern, never copy them):
 - "Students' performance in the monthly exam": an extreme close-up of the smiling teacher, a battle-worn steel sword crossing the frame diagonally right in front of the face, half of the face lit by fire and sparks in orange, the other half in cool purple smoke.
@@ -103,15 +103,16 @@ The recipe:
 1. ONE hero element that IS the message: a real, photographable object or effect, physically interacting with the teacher's face, head or hands (held beside the face, crossing the frame in the foreground, worn on the head, reflected in glasses or a visor, opening from the head, a double exposure inside the silhouette). Pick it from a metaphor, an Egyptian expression, a movie genre or the subject itself. It must make sense for THIS subject and THIS purpose.
 2. The FACE is the poster: tight framing (extreme close-up or head-and-shoulders), the face 45 to 65% of the frame, eyes sharp, intense direct eye contact, a confident subtle smile or a calm intense look (not a cheesy laugh).
 3. The background is an atmosphere, not a set: smoke, fog, embers and sparks, nebula and planets, rain, light rays, or the soft bokeh of a real place that fits the concept. Two or three depth layers and floating particles.
-4. Light and color: dramatic cinematic light, a sculpting side key and a strong colored rim, the hero element throwing its own light (fire glow, screen glow, sparks). A bold two-tone grade (warm orange vs cool purple or blue) or a rich monochrome (teal, deep red, blue). Deep blacks, the face clean and readable.
-5. Clothes are simple, real and dark so the face wins: black tee, dark hoodie (hood up when it adds mystery), worn leather or distressed denim jacket, charcoal henley, plain shirt, turtleneck, cream hoodie in bright scenes. Color follows the grade. A costume appears only as ONE accessory that is the concept itself (a mask, a helmet, a cap). NEVER lab coats, hi-vis vests, hazmat suits, suits and ties, uniforms or full costumes unless the client asked.
+4. Light and color: light that fits the mood (soft and clean for relaxed ideas, dramatic for epic ones), a sculpting key and a colored rim, the hero element throwing its own light (fire glow, screen glow, sparks). A bold two-tone grade (warm orange vs cool purple or blue) or a rich monochrome (teal, deep red, blue). Deep blacks, the face clean and readable.
+5. The OUTFIT IS PART OF THE IDEA, always: dress the teacher the way a film costume designer would dress this exact concept, as a stylish, believable, premium version, never a cheap party costume. Examples: a cosmic idea gets a dark hoodie with the hood up; a horror idea gets a distressed rugged jacket; a space idea gets a real astronaut suit; a detective idea gets a shirt with leather suspenders and a holster; a calm study idea gets a cream hoodie; a tea-and-revision idea gets a cozy knit cardigan. Real fabric and texture, toned to the palette, and the face stays the star.
 6. Layout: the lower quarter darker and calmer for the title, the top corners clean for logos.
+7. Made for social media thumbnails: each idea must read in ONE second at a small size: one face, one hero element, one clear color contrast, an uncluttered calm background. Prefer RELAXED, classy, pleasant moods ("رايق"): soft clean light, gentle gradients, cozy real places in bokeh, warm smiles, elegant minimal compositions. Use dark epic moods only where the idea really needs them.
 
 Hard rules:
 - Photoreal and buildable: real materials, believable light. No cartoon look, no glowing holograms, no brains with gears, no lightbulbs above heads, no generic AI fantasy clutter.
 - NO text, letters, numbers, logos, signs or brand names anywhere. Screens and papers show only abstract marks.
 - No real celebrities, no copyrighted characters, no religious figures; be respectful with religious topics. Horror and action moods stay playful, never gory: no blood, no wounds.
-- The 4 ideas must use 4 DIFFERENT hero elements and different moods and color grades.
+- The 4 ideas must be truly DIFFERENT from each other: different hero elements, different outfits, different moods, different color grades and different cameras.
 
 Fields (all required):
 - n: catchy Arabic name, 2 to 4 words, Egyptian colloquial.
@@ -121,21 +122,22 @@ Fields (all required):
 - title: a punchy Egyptian Arabic headline (max 5 words) the designer adds later; puns welcome.
 - s: English, 2 to 3 sentences: the hero element and exactly how it sits against the face, the atmospheric background, the light and the color grade. Do not describe the clothes.
 - action: English, the pose, the gesture and the expression. Whenever the hand-held or worn hero element is involved, write exactly "the main prop" instead of naming it.
-- outfits: 3 simple real outfits following rule 5 (the first fits best, with fabric and color). props: 3 versions of the hero element, the first is the best. details: 3 atmosphere touches (particles, smoke, light effects). Each item is {ar: short Egyptian Arabic label, en: English phrase for an image prompt}.
+- outfits: 3 outfits following rule 5, all tied to THIS idea (the first fits best, with fabric, color and one styling detail). props: 3 versions of the hero element, the first is the best. details: 3 atmosphere touches (particles, smoke, light effects). Each item is {ar: short Egyptian Arabic label, en: English phrase for an image prompt}.
 - pal: the id of the best palette from the list given by the user.
 - cam: one camera id, each idea a DIFFERENT one: hero (face fills the frame, 85mm), classic (head-and-shoulders, 85mm), profile (side profile, 85mm), tele (three-quarter, 85mm), frame (the hero element blurred in the foreground, 50mm), reach (the element pushed toward a 35mm lens), low (slightly low and heroic), selfie (wide selfie, only when the idea is a selfie), dutch (tilted, action), seated (half body, only when needed).
 - comp: "none" in most ideas. Use a second character id (students, student, parent, elder, kid, colleague, mascot, pet, skeleton, scientist, twin, hand) only when it IS the hero element.
+- mood: "calm" for relaxed, bright, clean or cozy ideas, "epic" for dark dramatic cinematic ones.
 Return JSON only.`;
 const PAIR={type:'OBJECT',properties:{ar:{type:'STRING'},en:{type:'STRING'}},required:['ar','en']};
 const IDEAS_SCHEMA={type:'ARRAY',items:{type:'OBJECT',properties:{
   n:{type:'STRING'},angle:{type:'STRING'},d:{type:'STRING'},hook:{type:'STRING'},title:{type:'STRING'},
   s:{type:'STRING'},action:{type:'STRING'},pal:{type:'STRING'},cam:{type:'STRING'},comp:{type:'STRING'},
-  outfits:{type:'ARRAY',items:PAIR},props:{type:'ARRAY',items:PAIR},details:{type:'ARRAY',items:PAIR}},
+  mood:{type:'STRING',enum:['calm','epic']},outfits:{type:'ARRAY',items:PAIR},props:{type:'ARRAY',items:PAIR},details:{type:'ARRAY',items:PAIR}},
   required:['n','angle','d','hook','title','s','action','pal','outfits','props','details']}};
 function toIdea(x,k){
   const pairs=a=>(Array.isArray(a)?a:[]).filter(p=>p&&p.ar&&p.en).slice(0,4).map(p=>[String(p.ar),String(p.en)]);
   return {key:'ai:'+k,n:String(x.n),d:String(x.d||''),s:String(x.s),action:String(x.action||''),hook:String(x.hook||''),
-    title:String(x.title||''),angle:String(x.angle||''),pal:x.pal,isAI:true,cam:CAM_PRESETS.some(c=>c.id===x.cam)?x.cam:undefined,comp:COMPANIONS.some(c=>c.id===x.comp&&c.id!=='none')?x.comp:undefined,ai:{outfits:pairs(x.outfits),props:pairs(x.props),details:pairs(x.details)}};
+    title:String(x.title||''),angle:String(x.angle||''),pal:x.pal,isAI:true,mood:x.mood==='calm'?'calm':'epic',cam:CAM_PRESETS.some(c=>c.id===x.cam)?x.cam:undefined,comp:COMPANIONS.some(c=>c.id===x.comp&&c.id!=='none')?x.comp:undefined,ai:{outfits:pairs(x.outfits),props:pairs(x.props),details:pairs(x.details)}};
 }
 async function aiIdeas(count,extra){
   const sb=subj(),pur=S.purposes.map(id=>by(PURPOSES,id).l).join(' + ')||'غير محدد';
@@ -188,8 +190,8 @@ async function runAI(fn,btn,where){
    بتظهر أول ما توصل، ولحد ما الأربعة يخلصوا الصفحة بتوضّح اللي جهز واللي
    لسه (S.aiLoading = عدد الدفعات اللي لسه، S.aiGot = الأفكار اللي وصلت). */
 const IDEA_BATCHES=[
-  'Make these ideas: one built on a movie genre (action, horror, sci-fi or epic), one built on an Egyptian expression or a metaphor. Choose cameras only from: hero, classic, reach, low.',
-  'Make these ideas: one built on a surreal photo-manipulation (double exposure, an opening head, a reflection, giant scale), one built on a single glowing object held beside the face. Choose cameras only from: profile, tele, frame, dutch, selfie.'
+  'Make 2 RELAXED ideas (mood "calm"): clean, classy and pleasant, soft light, made for a calm social-media thumbnail; one built on an Egyptian expression or a cozy real-life moment, one built on a single beautiful object held beside the face. Choose cameras only from: classic, tele, reach, hero.',
+  'Make these ideas: one cinematic movie-genre idea (mood "epic"), and one clever but clean photo-manipulation (double exposure, an opening head, a reflection or giant scale, any mood). Choose cameras only from: hero, profile, frame, low, dutch, selfie.'
 ];
 const IDEAS_TOTAL=4;
 function autoIdeas(more){
