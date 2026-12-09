@@ -23,6 +23,36 @@ async function pickModels(key){
   return modelCache;
 }
 function hasKey(){return !!store.get('gk','');}
+/* السرعة: موديلات Gemini الجديدة بتفكّر قبل ما ترد، ودا بياخد 10–30 ثانية.
+   الأفكار والبرومبت مش محتاجين تفكير طويل، فبنقفله أو نخليه في الأقل.
+   كل موديل بيقبل إعداد مختلف، فبنجرّب بالترتيب ونفتكر اللي اشتغل. */
+const THINK_OK={};
+function thinkOptions(model){
+  if(model in THINK_OK)return [THINK_OK[model]];
+  if(/gemini-2\.5-flash/.test(model))return [{thinkingBudget:0},null];
+  if(/gemini-(1\.|2\.0)/.test(model))return [null];
+  return [{thinkingLevel:'minimal'},{thinkingLevel:'low'},{thinkingBudget:0},null];
+}
+const GEMINI_TIMEOUT=30000,GEMINI_DEADLINE=60000; // لكل طلب، وللمحاولات كلها
+async function callModel(model,key,body){
+  for(const think of thinkOptions(model)){
+    const cfg=Object.assign({},body.generationConfig);
+    if(think)cfg.thinkingConfig=think;
+    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),GEMINI_TIMEOUT);
+    let r;
+    try{
+      r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+        {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(Object.assign({},body,{generationConfig:cfg})),signal:ctl.signal});
+    }finally{clearTimeout(timer);}
+    let j={};try{j=await r.json();}catch(e){}
+    const msg=(j.error&&j.error.message)||'';
+    // الموديل مش بيقبل الإعداد دا: جرّب اللي بعده
+    if(r.status===400&&think&&/think/i.test(msg))continue;
+    if(r.ok)THINK_OK[model]=think;
+    return {r,j};
+  }
+  return {r:{ok:false,status:400},j:{error:{message:'thinking config rejected'}}};
+}
 async function gemini(system,user,schema){
   const key=store.get('gk','');
   if(!key){openSettings('اربط Gemini الأول عشان الخاصية دي.');throw new Error('حط مفتاح Gemini المجاني الأول من «ربط Gemini»');}
@@ -30,16 +60,15 @@ async function gemini(system,user,schema){
     generationConfig:Object.assign({temperature:1},schema?{responseMimeType:'application/json',responseSchema:schema}:{})};
   const models=await pickModels(key);
   let r=null,j={},lastErr='',lastModel='',quota=true,fatal=false;
-  for(let round=0;round<4&&!(r&&r.ok)&&!fatal;round++){
-    if(round){setStat(`Gemini مزحوم، بحاول تاني (${round}/3)…`,'busy');await new Promise(res=>setTimeout(res,3000*round));}
+  const t0=Date.now(),late=()=>Date.now()-t0>GEMINI_DEADLINE;
+  for(let round=0;round<3&&!(r&&r.ok)&&!fatal&&!late();round++){
+    if(round){setStat(`Gemini مزحوم، بحاول تاني (${round}/2)…`,'busy');await new Promise(res=>setTimeout(res,1500*round));}
     let busy=false;
     for(const model of models){
+      if(late())break;
       lastModel=model;
-      try{
-        r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-          {method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});
-      }catch(e){lastErr='مفيش اتصال بالنت';busy=true;r=null;continue;}
-      j={};try{j=await r.json();}catch(e){}
+      try{({r,j}=await callModel(model,key,body));}
+      catch(e){lastErr=e&&e.name==='AbortError'?'Gemini اتأخر في الرد':'مفيش اتصال بالنت';busy=true;r=null;quota=false;continue;}
       if(r.ok){modelCache=[model].concat(models.filter(m=>m!==model));break;}
       lastErr=(j.error&&j.error.message)||('خطأ '+r.status);
       if(r.status!==429)quota=false;
@@ -162,12 +191,23 @@ async function runAI(fn,btn,where){
   catch(e){setStat(String(e.message||e),'err',target);}
   finally{if(btn){btn.disabled=false;btn.innerHTML=old;}statTarget=null;}
 }
+/* الأفكار بتتطلب على دفعتين بالتوازي (3 + 3) بتقنيات وزوايا مختلفة،
+   وكل دفعة بتظهر أول ما توصل، بدل ما نستنى الست أفكار مرة واحدة. */
+const IDEA_BATCHES=[
+  'Use only creative techniques 1 to 4. Choose cameras only from: classic, hero, reach, selfie, low.',
+  'Use only creative techniques 5 to 8. Choose cameras only from: tele, top, frame, seated, pov, dutch.'
+];
 function autoIdeas(more){
   const id=++S.reqId,old=more?S.aiIdeas:S.aiIdeas.filter(x=>x.orig);
-  S.aiLoading=true;renderIdeas();
+  let got=[],pending=IDEA_BATCHES.length;
+  S.aiLoading=pending;renderIdeas();
+  const show=()=>{S.aiIdeas=old.filter(x=>x.orig).concat(got,old.filter(x=>!x.orig));S.page=0;};
   return runAI(async()=>{
-    try{const fresh=await aiIdeas(6);if(id!==S.reqId)return;S.aiIdeas=old.filter(x=>x.orig).concat(fresh,old.filter(x=>!x.orig));S.page=0;}
-    finally{if(id===S.reqId){S.aiLoading=false;renderIdeas();}}
+    const res=await Promise.allSettled(IDEA_BATCHES.map(extra=>aiIdeas(3,extra).then(fresh=>{
+      if(id!==S.reqId)return;
+      got=got.concat(fresh);show();
+    }).finally(()=>{if(id===S.reqId){S.aiLoading=--pending;renderIdeas();}})));
+    if(id===S.reqId&&!got.length){const f=res.find(x=>x.status==='rejected');if(f)throw f.reason;}
   },null,'aiStatus');
 }
 function autoImproveOn(){return store.get('gauto','1')==='1';}

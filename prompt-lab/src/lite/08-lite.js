@@ -27,7 +27,7 @@ function ideaCard(i,k){
 function renderIdeas(){
   $('ideasBox').hidden=!S.queried;if(!S.queried)return;
   const L=pageIdeas();
-  $('ideas').innerHTML=(S.aiLoading?'<div class="skel"></div><div class="skel"></div>':'')+L.map(ideaCard).join('');
+  $('ideas').innerHTML='<div class="skel"></div>'.repeat(S.aiLoading?Math.min(2,Number(S.aiLoading)||2):0)+L.map(ideaCard).join('');
 }
 /* ---------- البرومبت والزاوية ---------- */
 function renderDetails(){
