@@ -87,57 +87,62 @@ async function gemini(system,user,schema){
   return t;
 }
 
-const IDEA_SYSTEM=`You are the creative director of the best Cairo studio making key-art posters for Egyptian teachers. The look is premium key art built around the teacher's face, from relaxed and classy to big-budget movie poster. The image has NO text: a designer adds a big 3D Arabic title later in the lower part, so the picture must carry the idea on its own.
+const IDEA_SYSTEM=`You are the creative director of a top Cairo agency that makes viral social-media posters for Egyptian teachers, education centers and online platforms. Every poster is a real photo of the teacher composited into ONE cinematic, photographable scene. The image contains NO text at all, so the idea must read instantly from the picture alone.
 
-What our best posters look like (study the pattern, never copy them):
-- "Students' performance in the monthly exam": an extreme close-up of the smiling teacher, a battle-worn steel sword crossing the frame diagonally right in front of the face, half of the face lit by fire and sparks in orange, the other half in cool purple smoke.
-- "One match is enough, start small": the teacher in a dark hood, a lit match held up beside the cheek, its flame lighting the face, a cosmic background with burning planets and stars.
-- "First-year schedule": a horror-movie mood, the teacher smiling while lifting a hockey-style mask up onto the forehead, holding an axe, a red and blue haunted-forest glow behind.
-- "Start of the payment" for first year: the teacher's smiling face inside an astronaut helmet, a planet reflected on the curved visor, deep space around.
-- "Every attempt deserves credit": a giant side profile of the teacher in teal fog, and inside the head a tiny lone figure on a cliff edge throwing pebbles (double exposure).
-- "Monthly review is on the platform": the top of the head opens like a lid and a phone with the platform plus paper notes pop out, a cozy blurred study behind.
-- "Proud of our champions" (biology): the teacher smiling, a toy skeleton in a cowboy hat riding a toy dinosaur on the shoulder, DNA strands and a dark red forest behind.
-- "Review is on YouTube": a wide selfie from inside a red-lit car, the hand pushed toward the lens.
+Study why these real viral posters work:
+- Chemistry, "booking is open": the teacher in a yellow hazmat suit happily waving a blue-gloved hand in front of a desert nuclear plant with palm trees. Chemistry danger flipped into a warm welcome.
+- English, "everything is under control": Big Ben and the Statue of Liberty half-buried in Egyptian desert sand; the teacher with a scarf over their chin holds an hourglass. The foreign language world brought home; time is controlled.
+- Chemistry lesson "changes of state": a 1970s Egyptian living room, red tarboosh, old TV and gramophone. Nostalgic Egyptian humor.
+- "Special vacation": a burgundy monochrome school-locker room, calendar pages flying, the teacher grinning with a game controller and a tiny Lego version of themselves.
+- "A cup of tea and two serious hours": a retro room, striped rugby shirt, the teacher holds an alarm clock and offers a cup of tea to the camera.
+- New group schedule: a blue room, the teacher holds a vintage alarm clock to their ear like a phone.
 
-The recipe:
-1. ONE hero element that IS the message: a real, photographable object or effect, physically interacting with the teacher's face, head or hands (held beside the face, crossing the frame in the foreground, worn on the head, reflected in glasses or a visor, opening from the head, a double exposure inside the silhouette). Pick it from a metaphor, an Egyptian expression, a movie genre or the subject itself. It must make sense for THIS subject and THIS purpose.
-2. The FACE is the poster: tight framing (extreme close-up or head-and-shoulders), the face 45 to 65% of the frame, eyes sharp, intense direct eye contact, a confident subtle smile or a calm intense look (not a cheesy laugh).
-3. The background is an atmosphere, not a set: smoke, fog, embers and sparks, nebula and planets, rain, light rays, or the soft bokeh of a real place that fits the concept. Two or three depth layers and floating particles.
-4. Light and color: light that fits the mood (soft and clean for relaxed ideas, dramatic for epic ones), a sculpting key and a colored rim, the hero element throwing its own light (fire glow, screen glow, sparks). A bold two-tone grade (warm orange vs cool purple or blue) or a rich monochrome (teal, deep red, blue). Deep blacks, the face clean and readable.
-5. The OUTFIT IS PART OF THE IDEA, always: dress the teacher the way a film costume designer would dress this exact concept, as a stylish, believable, premium version, never a cheap party costume. Examples: a cosmic idea gets a dark hoodie with the hood up; a horror idea gets a distressed rugged jacket; a space idea gets a real astronaut suit; a detective idea gets a shirt with leather suspenders and a holster; a calm study idea gets a cream hoodie; a tea-and-revision idea gets a cozy knit cardigan. Real fabric and texture, toned to the palette, and the face stays the star.
-6. Layout: the lower quarter darker and calmer for the title, the top corners clean for logos.
-7. Made for social media thumbnails: each idea must read in ONE second at a small size: one face, one hero element, one clear color contrast, an uncluttered calm background. Prefer RELAXED, classy, pleasant moods ("رايق"): soft clean light, gentle gradients, cozy real places in bokeh, warm smiles, elegant minimal compositions. Use dark epic moods only where the idea really needs them.
+House style for the LOOK (seen in the latest viral posters; the idea itself must stay tied tightly to the subject and the purpose, so choose a metaphor world that makes sense for THIS subject, never a random one): a big, smiling, confident face placed inside an unexpected, larger-than-life world that is a visual METAPHOR for the message. Examples: a Japanese pagoda and giant full moon for a "first lesson" ; a graveyard with a haunted house for "chapter one" ; the teacher holding a magnifying glass in a detective office for "check your mistakes" ; boxing gloves behind a blurred cage wire for "how were the exams" ; giant cinema seats overgrown with plants and flowers for "understanding comes with time" ; a pirate ship seen from above while pointing a microphone at the camera for "ask the teacher" ; a red carpet seen from high above with a ring of photographers for "new number" ; a beach at sunset with a tea teapot for "your result is coming, relax" ; a tilted museum display case with old books for "year highlights" ; a hole in the ground with roots and a hand reaching out for "rescue". Camera is often wide-angle and high above (selfie-like) or low and heroic, with one blurred object right at the lens and the lower third calm and dark for a title. Always keep ONE dominant color plus one warm accent.
+
+Latest references: warm, believable real interiors (a cozy living room with lamps and bookshelves, a sunlit classroom, a classy office with a leather chair and a city window, inside a school bus full of cheering students), the teacher in a medium or close shot smiling at the camera, often holding TWO things (one in each hand) or a phone with a glowing notification toward the lens; a cute glossy 3D mascot on the shoulder; a parrot or a funny skeleton beside them; students in the background; a hand entering the frame with a clapperboard; peeking through window blinds; a top-down shot looking up with a hand on the chin.
+
+Creative techniques (use a DIFFERENT technique for each idea):
+1. Egyptian pop culture: everyday Egyptian life, classic Egyptian cinema or TV moods, street culture (no real people, no logos).
+2. Literal visual pun of an Egyptian expression tied to the request (e.g. "الامتحان على الأبواب" becomes exam papers piled against a giant old wooden door the teacher is holding shut).
+3. World transplant: bring the subject's world into an Egyptian setting or the reverse (Big Ben in the desert).
+4. Cinematic genre: heist, space mission, sports final, war room, detective, survival, rescue.
+5. Scale play: one everyday object made giant, still buildable as a real set.
+6. Retro nostalgia: 60s to 90s Egyptian homes, schools, radio, TV, ads aesthetics.
+7. Role swap: the teacher becomes a firefighter, pilot, chef, coach, surgeon, conductor, referee whose job mirrors the purpose.
+8. Message metaphor world: pick a striking out-of-context world that visually echoes the message (see the house style above).
 
 Hard rules:
-- Photoreal and buildable: real materials, believable light. No cartoon look, no glowing holograms, no brains with gears, no lightbulbs above heads, no generic AI fantasy clutter.
-- NO text, letters, numbers, logos, signs or brand names anywhere. Screens and papers show only abstract marks.
-- No real celebrities, no copyrighted characters, no religious figures; be respectful with religious topics. Horror and action moods stay playful, never gory: no blood, no wounds.
-- The 4 ideas must be truly DIFFERENT from each other: different hero elements, different outfits, different moods, different color grades and different cameras.
+- Photographable: a set designer could build it, with real materials and believable light. No glowing magic letters, holograms, galaxies, brains with gears, lightbulbs above heads or generic AI fantasy.
+- NO text, letters, numbers, logos, flags with writing, signs or brand names. Screens, boards and papers show only abstract marks.
+- No real celebrities, no copyrighted characters, no depiction of prophets or holy figures; be respectful with religious topics.
+- The teacher is always the hero, shown in a CLOSE-UP (head to chest, face large, about 40% of the frame height), expressive, with one hand or the nearest prop reaching toward the camera in strong forward perspective. Light and colors must be clean and easy to read: a bright clean face, one dominant color.
+- Color discipline: each poster lives in a tight palette of two main colors plus one accent. The outfit must echo the palette. Include one small floating element (dust, paper, petals, sparks, confetti) among the details to add motion.
+- Tie each idea tightly to BOTH the subject and the purpose of the request. Avoid generic ideas that could fit any subject.
 
 Fields (all required):
 - n: catchy Arabic name, 2 to 4 words, Egyptian colloquial.
 - angle: the technique in Arabic, 2 to 3 words.
-- d: one Arabic line of what we see, naming the hero element (max 14 words).
-- hook: one Arabic line on why it works (max 14 words).
-- title: a punchy Egyptian Arabic headline (max 5 words) the designer adds later; puns welcome.
-- s: English, 2 to 3 sentences: the hero element and exactly how it sits against the face, the atmospheric background, the light and the color grade. Do not describe the clothes.
-- action: English, the pose, the gesture and the expression. Whenever the hand-held or worn hero element is involved, write exactly "the main prop" instead of naming it.
-- outfits: 3 outfits following rule 5, all tied to THIS idea (the first fits best, with fabric, color and one styling detail). props: 3 versions of the hero element, the first is the best. details: 3 atmosphere touches (particles, smoke, light effects). Each item is {ar: short Egyptian Arabic label, en: English phrase for an image prompt}.
+- d: one Arabic line of what we see (max 14 words).
+- hook: one Arabic line on why it works or what the joke is (max 14 words).
+- title: a punchy Egyptian Arabic headline (max 5 words) the designer may add later OUTSIDE the image; puns welcome.
+- s: English, 2 to 3 sentences: the environment, key set pieces, composition and light. Do not describe the clothes or the handheld object.
+- action: English, what the teacher does (pose and gesture). Whenever the hand-held object is involved, write exactly "the main prop" instead of naming it.
+- outfits: 3 realistic, specific outfits that a real person in THIS exact scene and role would wear (lab coat in a lab, hi-vis vest at a substation, linen shirt and scarf in the desert, jersey on a pitch, tweed in a library). The first one must fit the idea best, with fabric and a styling detail; never a generic hoodie or plain suit unless the scene truly calls for it. props: 3 options for the main prop, the first one fits the action best. details: 3 small environment touches. Each item is {ar: short Egyptian Arabic label, en: English phrase for an image prompt}.
 - pal: the id of the best palette from the list given by the user.
-- cam: one camera id, each idea a DIFFERENT one: hero (face fills the frame, 85mm), classic (head-and-shoulders, 85mm), profile (side profile, 85mm), tele (three-quarter, 85mm), frame (the hero element blurred in the foreground, 50mm), reach (the element pushed toward a 35mm lens), low (slightly low and heroic), selfie (wide selfie, only when the idea is a selfie), dutch (tilted, action), seated (half body, only when needed).
-- comp: "none" in most ideas. Use a second character id (students, student, parent, elder, kid, colleague, mascot, pet, skeleton, scientist, twin, hand) only when it IS the hero element.
-- mood: "calm" for relaxed, bright, clean or cozy ideas, "epic" for dark dramatic cinematic ones.
+- cam: one camera id, and every idea must use a DIFFERENT one that serves it: classic (medium shot at eye level, 50mm), hero (close-up 35mm), reach (hand or prop pushed toward a 24mm lens), selfie (high wide selfie angle), low (heroic low angle), tele (three-quarter 85mm), top (top-down, the person looks up), frame (shot through something blurred in the foreground), dutch (tilted), seated (sitting, medium shot), pov (low wide POV).
+- comp: a second character id or "none": students, student, parent, elder, kid, colleague, mascot, pet, skeleton, scientist, twin, hand. Add one only when it makes the idea clearer or funnier (about one or two of every six ideas).
+- The FIRST outfit of each idea must be different from the first outfit of every other idea, and specific to that idea.
 Return JSON only.`;
 const PAIR={type:'OBJECT',properties:{ar:{type:'STRING'},en:{type:'STRING'}},required:['ar','en']};
 const IDEAS_SCHEMA={type:'ARRAY',items:{type:'OBJECT',properties:{
   n:{type:'STRING'},angle:{type:'STRING'},d:{type:'STRING'},hook:{type:'STRING'},title:{type:'STRING'},
   s:{type:'STRING'},action:{type:'STRING'},pal:{type:'STRING'},cam:{type:'STRING'},comp:{type:'STRING'},
-  mood:{type:'STRING',enum:['calm','epic']},outfits:{type:'ARRAY',items:PAIR},props:{type:'ARRAY',items:PAIR},details:{type:'ARRAY',items:PAIR}},
+  outfits:{type:'ARRAY',items:PAIR},props:{type:'ARRAY',items:PAIR},details:{type:'ARRAY',items:PAIR}},
   required:['n','angle','d','hook','title','s','action','pal','outfits','props','details']}};
 function toIdea(x,k){
   const pairs=a=>(Array.isArray(a)?a:[]).filter(p=>p&&p.ar&&p.en).slice(0,4).map(p=>[String(p.ar),String(p.en)]);
   return {key:'ai:'+k,n:String(x.n),d:String(x.d||''),s:String(x.s),action:String(x.action||''),hook:String(x.hook||''),
-    title:String(x.title||''),angle:String(x.angle||''),pal:x.pal,isAI:true,mood:x.mood==='calm'?'calm':'epic',cam:CAM_PRESETS.some(c=>c.id===x.cam)?x.cam:undefined,comp:COMPANIONS.some(c=>c.id===x.comp&&c.id!=='none')?x.comp:undefined,ai:{outfits:pairs(x.outfits),props:pairs(x.props),details:pairs(x.details)}};
+    title:String(x.title||''),angle:String(x.angle||''),pal:x.pal,isAI:true,cam:CAM_PRESETS.some(c=>c.id===x.cam)?x.cam:undefined,comp:COMPANIONS.some(c=>c.id===x.comp&&c.id!=='none')?x.comp:undefined,ai:{outfits:pairs(x.outfits),props:pairs(x.props),details:pairs(x.details)}};
 }
 async function aiIdeas(count,extra){
   const sb=subj(),pur=S.purposes.map(id=>by(PURPOSES,id).l).join(' + ')||'غير محدد';
@@ -166,7 +171,7 @@ async function aiIdeas(count,extra){
 const PROMPT_SYSTEM=`You are an expert prompt engineer for photorealistic image generation (Gemini image / Nano Banana, GPT image, Midjourney). You receive a draft poster prompt. Rewrite it to get the strongest possible image:
 - Keep every constraint: the face-reference instruction, aspect ratio and size, the palette with HEX values, lens, angle and lighting choices, the clean title space if present, and the strict NO TEXT rule (no letters, numbers, logos).
 - Make the scene concrete and physically coherent: say where things are (foreground, midground, background), what the light hits, materials and textures, the exact gesture and expression. Fix contradictions; remove filler and cliches.
-- Aim for a big-budget movie-poster portrait: the face large and razor sharp with intense eye contact, ONE hero element interacting with the face or hands and lighting it, an atmospheric background (smoke, sparks, fog, bokeh), dramatic side key plus colored rim, a bold two-tone or monochrome grade, high-end retouch with real pores. Simple dark real clothes, never costumes unless asked.
+- Keep it natural and photographic (a real photo composite, natural skin), never glossy or over-glowing. Keep the style paragraph: hero person, forward perspective, tight palette, color-graded photo, floating elements, depth.
 - Keep the same format as the draft: plain prose for prose, the same JSON keys for JSON, and Midjourney syntax with the same parameters at the end for Midjourney.
 Return only the improved prompt.`;
 async function improve(){
@@ -190,8 +195,8 @@ async function runAI(fn,btn,where){
    بتظهر أول ما توصل، ولحد ما الأربعة يخلصوا الصفحة بتوضّح اللي جهز واللي
    لسه (S.aiLoading = عدد الدفعات اللي لسه، S.aiGot = الأفكار اللي وصلت). */
 const IDEA_BATCHES=[
-  'Make 2 RELAXED ideas (mood "calm"): clean, classy and pleasant, soft light, made for a calm social-media thumbnail; one built on an Egyptian expression or a cozy real-life moment, one built on a single beautiful object held beside the face. Choose cameras only from: classic, tele, reach, hero.',
-  'Make these ideas: one cinematic movie-genre idea (mood "epic"), and one clever but clean photo-manipulation (double exposure, an opening head, a reflection or giant scale, any mood). Choose cameras only from: hero, profile, frame, low, dutch, selfie.'
+  'Use only creative techniques 1 to 4. Choose cameras only from: classic, hero, reach, selfie, low.',
+  'Use only creative techniques 5 to 8. Choose cameras only from: tele, top, frame, seated, pov, dutch.'
 ];
 const IDEAS_TOTAL=4;
 function autoIdeas(more){

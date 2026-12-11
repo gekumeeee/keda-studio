@@ -18,7 +18,7 @@ function camCandidates(I){
   CAM_RULES.forEach(([re,ids])=>{if(re.test(txt))ids.forEach(push);});
   const d=(I.dirs&&(I.dirs[1]||I.dirs[0]))||'lux';
   rotate(CAM_BY_DIR[d]||[],hashStr(I.key||I.n||'')).forEach(push);
-  ['hero','classic','tele','frame','profile','reach','low','selfie'].forEach(push);
+  ['classic','hero','reach','tele','low','selfie','seated','dutch'].forEach(push);
   return out;
 }
 function outfitCandidates(I){

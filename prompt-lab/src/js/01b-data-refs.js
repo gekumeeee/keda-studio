@@ -37,18 +37,17 @@ Object.entries(REF3_ACTS).forEach(([id,arr])=>{const p=PURPOSES.find(x=>x.id===i
 
 /* ---------- زوايا الكاميرا: كل فكرة بتاخد واحدة مختلفة ---------- */
 const CAM_PRESETS=[
- {id:'classic',l:'كلوز 85mm',angle:'eye',side:'front',framing:'close',lens:'85',fg:false},
- {id:'hero',l:'الوش مالي الكادر',angle:'eye',side:'front',framing:'xclose',lens:'85',fg:true},
- {id:'profile',l:'بروفايل جانبي',angle:'eye',side:'side',framing:'xclose',lens:'85',fg:false},
+ {id:'classic',l:'Medium بمستوى العين',angle:'eye',side:'front',framing:'half',lens:'50',fg:false},
+ {id:'hero',l:'كلوز قريب',angle:'eye',side:'front',framing:'close',lens:'35',fg:true},
+ {id:'reach',l:'إيد ناحية العدسة',angle:'eye',side:'front',framing:'close',lens:'24',fg:false},
+ {id:'selfie',l:'سيلفي من فوق',angle:'selfie',side:'l34',framing:'close',lens:'24',fg:false},
+ {id:'low',l:'بطولي من تحت',angle:'low',side:'r34',framing:'half',lens:'35',fg:true},
  {id:'tele',l:'¾ تيليفوتو',angle:'eye',side:'l34',framing:'close',lens:'85',fg:true},
- {id:'frame',l:'حاجة قدام العدسة',angle:'eye',side:'r34',framing:'close',lens:'50',fg:true},
- {id:'reach',l:'حاجة ناحية العدسة',angle:'eye',side:'front',framing:'close',lens:'35',fg:false},
- {id:'low',l:'من تحت شوية',angle:'low',side:'front',framing:'close',lens:'50',fg:false},
- {id:'selfie',l:'سيلفي واسعة',angle:'selfie',side:'l34',framing:'close',lens:'24',fg:false},
- {id:'dutch',l:'مايلة سينمائي',angle:'dutch',side:'r34',framing:'close',lens:'50',fg:true},
- {id:'seated',l:'نص جسم',angle:'eye',side:'front',framing:'half',lens:'50',fg:false},
- {id:'top',l:'من فوق',angle:'top',side:'front',framing:'close',lens:'35',fg:false},
- {id:'pov',l:'POV من تحت',angle:'low',side:'front',framing:'close',lens:'24',fg:true}
+ {id:'top',l:'من فوق دماغه',angle:'top',side:'front',framing:'half',lens:'24',fg:false},
+ {id:'frame',l:'من ورا حاجة قدام العدسة',angle:'eye',side:'front',framing:'close',lens:'50',fg:true},
+ {id:'dutch',l:'مايلة سينمائي',angle:'dutch',side:'r34',framing:'half',lens:'35',fg:true},
+ {id:'seated',l:'قاعد Medium',angle:'eye',side:'front',framing:'half',lens:'50',fg:false},
+ {id:'pov',l:'POV قريب من تحت',angle:'low',side:'front',framing:'close',lens:'24',fg:true}
 ];
 const CAM_RULES=[
  [/selfie/,['selfie']],
@@ -63,20 +62,24 @@ const CAM_RULES=[
  [/looking up from inside|hole in the ground/,['low']],
  [/podium|trophy|crown|salute|lifts .* high|raises .* high/,['low','hero']]
 ];
-const CAM_BY_DIR={cinema:['hero','tele','frame','profile'],egypt:['classic','reach','selfie','tele'],retro:['classic','tele','frame'],surreal:['hero','profile','frame'],lux:['tele','classic','profile'],action:['low','frame','hero','dutch']};
+const CAM_BY_DIR={cinema:['low','tele','dutch','frame'],egypt:['reach','selfie','classic','pov'],retro:['classic','tele','seated'],surreal:['top','selfie','dutch'],lux:['tele','classic','hero','seated'],action:['low','pov','dutch','reach']};
 
 /* ---------- لبس شيك متنوع (من الريفرنسات) لما الفكرة مالهاش لبس خاص ---------- */
 const WARDROBE=[
- ['تيشيرت أسود سادة','a plain black cotton crew-neck t-shirt with a subtle texture',['cinema','action','surreal']],
- ['هودي كحلي غامق','a dark navy heavyweight hoodie, the hood resting on the shoulders',['surreal','egypt','action']],
- ['جاكيت جلد مستعمل','a worn dark brown leather jacket over a black tee',['cinema','action']],
- ['جاكيت جينز غامق مقطّع','a distressed dark denim jacket over a charcoal tee',['action','egypt']],
- ['هودي كريمي','a cream oversized hoodie',['lux','egypt','retro']],
- ['قميص رمادي مكوي','a slate-grey cotton shirt, top button open, sleeves rolled',['cinema','lux']],
- ['هنلي فحمي','a charcoal henley with the buttons open',['retro','lux','cinema']],
- ['بولو أسود','a black knit polo shirt',['egypt','lux']],
- ['تيرتل نك أسود','a fitted black turtleneck',['lux','cinema','surreal']],
- ['جاكيت بومبر زيتي','a dark olive bomber jacket over a black tee',['action','retro']]
+ ['بومبر بني على تيشيرت أبيض','a dark brown bomber jacket over a plain white tee',['egypt','retro','lux']],
+ ['أوفرشيرت برتقالي','an orange corduroy overshirt over a white tee',['lux','egypt','surreal']],
+ ['قميص مقلم فوشيا','a fuchsia-and-white striped shirt over a white tee, sleeves rolled',['surreal','lux','egypt']],
+ ['بليزر مخمل مقلم','a burgundy pinstripe velvet blazer over a black shirt',['retro','cinema']],
+ ['بدلة زرقا وكرافتة برتقالي','a royal-blue suit with a white shirt and an orange tie',['cinema','lux']],
+ ['بولو رجلان برتقالي وأبيض','an orange-and-white raglan polo shirt',['egypt','action']],
+ ['جاكيت زيب بيج','a beige zip-up knit jacket over a dark tee',['lux','retro']],
+ ['جاكيت جلد بني','a brown leather jacket over a dark tee',['cinema','surreal']],
+ ['جاكيت جينز فاتح','a light denim jacket over a white tee',['egypt','action']],
+ ['قميص أبيض مفتوح على تيشيرت أحمر','an open white shirt over a red tee',['action','egypt']],
+ ['تيرتل نك كريمي وبالطو جملي','a cream turtleneck under a camel coat',['cinema','lux']],
+ ['قميص كتان زيتي','an olive linen shirt with rolled sleeves',['retro','surreal']],
+ ['جاكيت كحلي بياقة صوف','a navy jacket with a shearling collar over a black tee',['cinema','action']],
+ ['قميص ملون ونضارة دايرية','a bright patterned shirt with round glasses',['egypt','surreal']]
 ];
 
 /* ---------- مين معاه في الصورة ---------- */
@@ -152,12 +155,12 @@ const ACTION_KW=[
  {kw:['قاعد','=كنبه'],cam:'seated',en:'sits relaxed and leans slightly toward the camera'}
 ];
 /* وصف عربي واضح لكل اختيار (للبرومبت العربي) */
-const AR_EXPR={'a confident subtle half smile with intense direct eye contact':'ابتسامة خفيفة واثقة ونظرة حادة مباشرة للكاميرا','a big natural confident smile':'ضحكة طبيعية وواثقة ونظرة مباشرة للكاميرا','a calm warm smile':'ابتسامة هادية ودافية ونظرة مريحة للكاميرا','a serious focused look':'نظرة جدية مركّزة فيها ثقة',
+const AR_EXPR={'a big natural confident smile':'ضحكة طبيعية وواثقة ونظرة مباشرة للكاميرا','a calm warm smile':'ابتسامة هادية ودافية ونظرة مريحة للكاميرا','a serious focused look':'نظرة جدية مركّزة فيها ثقة',
  'a playful surprised expression with raised eyebrows':'تعبير مفاجأة مضحك وحواجب مرفوعة','a cheeky wink with a half smile':'غمزة شقية مع نص ابتسامة','a comically shocked expression with the mouth open':'صدمة كوميدية والبُق مفتوح','a thoughtful look with a hand on the chin':'نظرة تفكير والإيد على الدقن'};
 const AR_ANGLE={eye:'مستوى العين (Eye Level)',low:'زاوية منخفضة بطولية (Low Angle) بتبص لفوق على الشخص',high:'زاوية عالية خفيفة (High Angle)',selfie:'زاوية عالية واسعة زي السيلفي، والإيد أو الحاجة قريبة جداً من العدسة',dutch:'زاوية مايلة سينمائي (Dutch Angle)',top:'من فوق دماغه تماماً (Top-Down) والشخص باصص لفوق للعدسة',worm:'من الأرض تماماً بتبص لفوق (Worm’s Eye)'};
 const AR_SIDE={front:'الكاميرا من قدام والجسم مواجه للعدسة',r34:'الجسم لافف ناحية يمين الكادر والوش راجع للعدسة',l34:'الجسم لافف ناحية شمال الكادر والوش راجع للعدسة',side:'الكاميرا من الجنب والشخص باصص للعدسة',over:'الكاميرا من ورا الكتف والشخص لافف راسه للعدسة'};
-const AR_FRAMING={close:'Close-up من الراس للكتاف، الوش حوالي 50% من ارتفاع الكادر',half:'Medium Shot من الوسط لفوق',wide:'لقطة واسعة والشخص كبير في الكادر',xclose:'Extreme Close-up على الوش، والإيدين داخلين الكادر قدام'};
+const AR_FRAMING={close:'Close-up من الراس للصدر، الوش حوالي 40% من ارتفاع الكادر',half:'Medium Shot من الوسط لفوق',wide:'لقطة واسعة والشخص كبير في الكادر',xclose:'Extreme Close-up على الوش، والإيدين داخلين الكادر قدام'};
 const AR_PLACE={center:'الشخص في نص الكادر',right:'الشخص في التلت اليمين وفيه مساحة هادية على الشمال',left:'الشخص في التلت الشمال وفيه مساحة هادية على اليمين'};
-const AR_LIGHT={'سينمائية جانبية':'Key جانبي بينحت ملامح الوش، Rim ملوّن قوي من الناحية التانية، والعنصر الأساسي بيرمي نوره على الوش، ولمعة واضحة في العينين','ستوديو نضيفة':'Key ناعم من قدام يسار ودرجة 5000K، Fill خفيف يخلي الوش منوّر بالتساوي، وRim رفيع بلون الأكسنت','جانبية دافية':'Key جانبي دافي 3200K مع Rim ناعم','درامية':'Key درامي بتباين عالي وRim قوي','نهارية ناعمة':'نور نهار طبيعي ناعم من شباك','غروب ذهبي':'شمس الغروب ورا الشخص، Rim دهبي دافي، وFill ناعم على الوش','ليل':'إضاءة ليلية بلمبات دافية في المكان وضلال عميقة','نيون':'لمبات نيون ملونة وانعكاسات'};
+const AR_LIGHT={'ستوديو نضيفة':'Key ناعم من قدام يسار ودرجة 5000K، Fill خفيف يخلي الوش منوّر بالتساوي، وRim رفيع بلون الأكسنت','جانبية دافية':'Key جانبي دافي 3200K مع Rim ناعم','درامية':'Key درامي بتباين عالي وRim قوي','نهارية ناعمة':'نور نهار طبيعي ناعم من شباك','غروب ذهبي':'شمس الغروب ورا الشخص، Rim دهبي دافي، وFill ناعم على الوش','ليل':'إضاءة ليلية بلمبات دافية في المكان وضلال عميقة','نيون':'لمبات نيون ملونة وانعكاسات'};
 const AR_GRADE={gold:'Color Grading ذهبي فخم بشكل سينمائي',ta:'Color Grading سينمائي Teal & Amber متوازن',cool:'Color Grading بارد مع الحفاظ على دفا البشرة',pal:'Color Grading ماشي مع ألوان الباليت'};
-const AR_LOOK={cine:'سينمائي زي بوستر فيلم: نور برتقالي دافي على ناحية من الوش وبنفسجي أو أزرق بارد على الناحية التانية، أسود عميق، وشرار أو جزيئات منورة طايرة',bright:'فاتح ومبهج: سما غروب أو شروق بتدرج خوخي ووردي وسماوي، ونور دافي على البشرة',surreal:'عالم عملاق: حاجات المكان أكبر من الشخص بكتير بس كله واقعي',mono:'أبيض وأسود درامي للشخص قدام دايرة لون واحد كبيرة، ولون أكسنت واحد بس',duo:'نسختين من نفس الشخص بلبس ووضعية مختلفين في نفس المشهد',panel:'كادرات صور مايلة زي الكوميكس بفواصل بيضا رفيعة والشخص طالع من كادر'};
+const AR_LOOK={cine:'سينمائي غامق: ضلال كحلي وتيل وأكسنت برتقالي أو أحمر دافي، Rim قوي، وفينييت غامق تحت',bright:'فاتح ومبهج: سما غروب أو شروق بتدرج خوخي ووردي وسماوي، ونور دافي على البشرة',surreal:'عالم عملاق: حاجات المكان أكبر من الشخص بكتير بس كله واقعي',mono:'أبيض وأسود درامي للشخص قدام دايرة لون واحد كبيرة، ولون أكسنت واحد بس',duo:'نسختين من نفس الشخص بلبس ووضعية مختلفين في نفس المشهد',panel:'كادرات صور مايلة زي الكوميكس بفواصل بيضا رفيعة والشخص طالع من كادر'};

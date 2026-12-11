@@ -3,7 +3,7 @@
    ===================================================================== */
 const S={q:'',subject:'other',purposes:[],dir:'mix',bold:'bold',page:0,aiIdeas:[],aiLoading:false,reqId:0,
  idea:null,customText:'',theme:'default',outfit:'',prop:'',pose:'',expr:'',light:'',details:[],palette:'burg',
- format:'45',lens:'35',angle:'eye',grade:'pal',framing:'close',side:'front',place:'center',fg:true,camOpen:true,look:'cine',lookTouched:false,space:true,outfmt:'nb',improved:'',queried:false,draft:'',showOrig:false,
+ format:'45',lens:'35',angle:'eye',grade:'gold',framing:'close',side:'front',place:'center',fg:true,camOpen:true,look:'cine',lookTouched:false,space:true,outfmt:'nb',improved:'',queried:false,draft:'',showOrig:false,
  ui:{acc:{look:true,person:false,cam:false,place:false},tab:'prompt',lib:'saved'},caption:null};
 const $=id=>document.getElementById(id);
 const by=(a,id)=>a.find(x=>x.id===id)||a[0];
@@ -231,8 +231,8 @@ function applyIdea(idea){
   S.outfit=o.outfits[0][1];S.prop=o.props[0][1];S.pose=o.poses[0][1];
   applyCam(idea);
   S.comp=(idea.comp&&idea.comp!=='none')?idea.comp:'none';
-  if(!S.lookTouched)S.look=idea.mood==='calm'?'bright':LOOK_BY_DIR[(idea.dirs&&idea.dirs[0])||idea.dir]||'cine';
-  S.expr=idea.mood==='calm'?'a warm relaxed confident smile':EXPRS[0][1];S.light=idea.mood==='calm'?SOFT_LIGHT:LIGHTS[0][1];S.details=(idea.custom?[]:o.details.filter(d=>d[1]!==FLOAT[1]).slice(0,2)).map(x=>x[1]).concat([FLOAT[1]]);
+  if(!S.lookTouched)S.look=LOOK_BY_DIR[(idea.dirs&&idea.dirs[0])||idea.dir]||'cine';
+  S.expr=EXPRS[0][1];S.light=LIGHTS[0][1];S.details=(idea.custom?[]:o.details.filter(d=>d[1]!==FLOAT[1]).slice(0,2)).map(x=>x[1]).concat([FLOAT[1]]);
   if(brandPal())S.palette='brand';
   else if(idea.pal&&allPals().some(p=>p.id===idea.pal))S.palette=idea.pal;
   else if(S.subject==='other'&&o.theme.pal)S.palette=o.theme.pal;
