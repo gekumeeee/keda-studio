@@ -25,6 +25,7 @@ export default function ContactForm({ lang = 'en' }) {
       });
       if (!res.ok) throw new Error('failed');
       setForm({ name: '', email: '', phone: '', contactMethod: 'whatsapp', message: '', website: '' });
+      navigator.sendBeacon?.('/api/track', new Blob([JSON.stringify({ e: 'form:contact' })], { type: 'text/plain' }));
       setStatus('sent');
       setTimeout(() => setStatus('idle'), 5000);
     } catch {

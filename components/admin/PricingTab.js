@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { cardView, fmtNum } from '@/lib/pricing';
+import { offerActive, offerProblem } from '@/lib/offer';
 
 // The admin's Prices tab: the public /price page drawn as it looks — the
 // title, the offer ribbon, the term switch, the package cards, the small
@@ -78,6 +79,8 @@ export default function PricingTab() {
   const t = (o) => (o && o[lang]) || '';
   const set = (patch) => setData((d) => ({ ...d, ...patch }));
   const setL = (key, v) => set({ [key]: { ...data[key], [lang]: v } });
+  const setPromo = (patch) => set({ promo: { ...data.promo, ...patch } });
+  const promoProblem = offerProblem(data.promo);
   const setPlan = (i, patch) => set({ plans: data.plans.map((p, k) => (k === i ? { ...p, ...patch } : p)) });
   const setPlanL = (i, key, v) => setPlan(i, { [key]: { ...data.plans[i][key], [lang]: v } });
   const setItems = (i, arr) => setPlan(i, { items: { ...data.plans[i].items, [lang]: arr } });
@@ -120,7 +123,7 @@ export default function PricingTab() {
         <div className="pe-top">
           <p className="pe-hint">Click any word on the page below and type over it. Prices update as you type.</p>
           <div className="pe-top-r">
-            <a className="panel-head-link" href="/price" target="_blank" rel="noopener">Open the live page ↗</a>
+            <a className="panel-head-link" href="/ar/price" target="_blank" rel="noopener">Open the live page ↗</a>
             <div className="lang-seg">
               <button type="button" className={lang === 'ar' ? 'active' : ''} onClick={() => setLang('ar')}>العربية</button>
               <button type="button" className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>English</button>
@@ -137,10 +140,20 @@ export default function PricingTab() {
               <Ed area className="pe-sub" dir={dir} value={t(data.sub)} onChange={(v) => setL('sub', v)} label="Line under the title" />
             </div>
 
-            <div className={`pe-offer${t(data.offer) ? '' : ' is-off'}`}>
+            <div className={`pe-offer${offerActive(data.promo) ? '' : ' is-off'}`}>
               <span aria-hidden="true">%</span>
-              <Ed dir={dir} value={t(data.offer)} onChange={(v) => setL('offer', v)} placeholder="Offer ribbon — leave empty to hide it" />
+              <Ed dir={dir} value={t(data.promo.text)} onChange={(v) => setPromo({ text: { ...data.promo.text, [lang]: v } })} label="Offer wording ({date} becomes the end date)" />
             </div>
+            <div className="pe-term-edit" dir="ltr">
+              <label className="show-check">
+                <input type="checkbox" checked={data.promo.on} disabled={!data.promo.until && !data.promo.on} onChange={(e) => setPromo({ on: e.target.checked })} /> <span>Offer on</span>
+              </label>
+              <label><span>Starts</span><input type="date" className="pe-ed" value={data.promo.from} onChange={(e) => setPromo({ from: e.target.value })} /></label>
+              <label><span>Ends</span><input type="date" className="pe-ed" value={data.promo.until} onChange={(e) => setPromo({ until: e.target.value, ...(e.target.value ? {} : { on: false }) })} /></label>
+            </div>
+            <p className="field-hint" dir="ltr">
+              {promoProblem || (!data.promo.until ? 'Set an end date to be able to switch the offer on.' : offerActive(data.promo) ? 'The badge is showing. It goes away by itself after the end date (Cairo time); prices don’t change.' : data.promo.on ? 'On, but today is outside its dates, so the badge isn’t showing.' : 'The offer is off.')}
+            </p>
 
             <div className="pe-switch" role="tablist">
               {data.terms.map((x, i) => (
@@ -271,7 +284,8 @@ export default function PricingTab() {
               <div className="panel-head"><h3>Booking</h3></div>
               <div className="field">
                 <label>WhatsApp number</label>
-                <input dir="ltr" value={data.whatsapp} onChange={(e) => set({ whatsapp: e.target.value })} placeholder="01xxxxxxxxx" />
+                <input dir="ltr" value={data.whatsapp} readOnly />
+                <p className="field-hint">Change it in Site Content → Contact &amp; social; it’s the same number everywhere.</p>
               </div>
               <div className="field">
                 <label>Currency</label>

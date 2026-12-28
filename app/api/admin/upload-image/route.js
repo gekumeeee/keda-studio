@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { requireUser, hasPermission } from '@/lib/auth';
 import { mediaUploadsConfigured, uploadImage } from '@/lib/githubMedia';
+import { makeCopies } from '@/lib/imageCopies';
 
 // Takes one image from the admin, normalises it, and stores it in the GitHub
 // repo (see lib/githubMedia.js). Answers { url }.
@@ -50,6 +51,7 @@ export async function POST(request) {
   }
 
   let out;
+  let copies;
   try {
     const { default: sharp } = await import('sharp');
     out = await sharp(Buffer.from(await file.arrayBuffer()), { failOn: 'error' })
@@ -57,12 +59,13 @@ export async function POST(request) {
       .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: 'inside', withoutEnlargement: true })
       .webp({ quality: 84 })
       .toBuffer();
+    copies = await makeCopies(sharp, out);
   } catch {
     return NextResponse.json({ error: 'That file couldn’t be read as an image.' }, { status: 422 });
   }
 
   try {
-    const url = await uploadImage(out, 'webp');
+    const url = await uploadImage(out, 'webp', copies);
     return NextResponse.json({ url }, { status: 201 });
   } catch (err) {
     console.error('[upload-image]', err);

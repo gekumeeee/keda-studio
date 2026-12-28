@@ -11,7 +11,7 @@ import { whatsappLink } from '@/lib/pricing';
 // The price page: the packages with a term switch, the small print, the FAQ
 // "build your package", and a WhatsApp call to action. Everything on it comes from the pricing
 // content (lib/pricing.js defaults, edited in the admin's Prices tab).
-export default function PriceView({ settings, pricing, lang = 'en' }) {
+export default function PriceView({ settings, pricing, offerOn, lang = 'en' }) {
   const [line1, line2] = splitTitle(pick(pricing.heading, lang));
   const notes = pricing.notes[lang] || [];
   const faq = pricing.faq.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })).filter((f) => f.q);
@@ -26,7 +26,7 @@ export default function PriceView({ settings, pricing, lang = 'en' }) {
 
         <section className="sec price-sec" id="packages">
           <div className="wrap">
-            <PricingPlans pricing={pricing} lang={lang} />
+            <PricingPlans pricing={pricing} offerOn={offerOn} lang={lang} />
             {pick(pricing.addon, lang) ? <p className="pr-addon rv"><span>+</span>{pick(pricing.addon, lang)}</p> : null}
             {notes.length ? (
               <ul className="pr-notes rv">

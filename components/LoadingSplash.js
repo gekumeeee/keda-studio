@@ -22,14 +22,11 @@ const OFFSETS = [
   [50, 87],
 ];
 
-// Lives in the root layout (app/layout.js), which only renders it on the
-// first page of a browser session: the layout checks for the `keda_splash`
-// cookie, and this component sets that cookie once it has mounted. A session
-// cookie rather than sessionStorage, because the server can read it — so the
-// splash is part of the very first HTML, covering the page from the first
-// paint, and a returning view gets no splash markup at all. Reading
-// sessionStorage instead meant starting hidden and switching on after mount,
-// which let the real page flash up for a frame before being covered.
+// Lives in components/HtmlShell.js. The markup is in every page's HTML but
+// hidden; the shell's boot script switches it on before the first paint when
+// the `keda_splash` session cookie isn't there yet, and this component sets
+// that cookie once it has mounted. So it covers the very first page from its
+// first frame, and never shows again in that browser session.
 //
 // No state here: the fade-out is a CSS animation (splashOut in globals.css)
 // that ends at visibility:hidden, and navigation between pages is client-side

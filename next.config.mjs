@@ -34,6 +34,22 @@ const csp = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Every public page lives under its language (/ar, /en). The bare domain
+  // goes to the language the visitor last picked, Arabic if they never did:
+  // temporary, because that can change. Addresses from before the split moved
+  // for good (301) to the Arabic page, except for a visitor who has picked
+  // English. Done here rather than in a proxy so no function runs for them.
+  async redirects() {
+    const english = [{ type: 'cookie', key: 'lang', value: 'en' }];
+    const pages = '/:page(portfolio|web|price|about|contact)';
+    return [
+      { source: '/', has: english, destination: '/en', permanent: false },
+      { source: '/', destination: '/ar', permanent: false },
+      { source: pages, has: english, destination: '/en/:page', permanent: false },
+      { source: pages, destination: '/ar/:page', statusCode: 301 },
+    ];
+  },
+
   // Security headers on every response. Framing is refused site-wide (the
   // site's own pages may still frame each other): a page dressed up around a
   // hidden iframe of the admin could trick a signed-in owner into clicking

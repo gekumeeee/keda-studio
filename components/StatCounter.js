@@ -13,15 +13,18 @@ function parseStat(raw) {
   return { prefix, target: parseFloat(numStr), decimals, suffix };
 }
 
+// The page's HTML carries the real number; it's only wound back to 0 in the
+// browser, and only while it's off screen.
 export default function StatCounter({ value, duration = 1100, className = 'num' }) {
   const { prefix, target, decimals, suffix } = parseStat(value);
   const ref = useRef(null);
   const started = useRef(false);
-  const [display, setDisplay] = useState(prefix + (target === null ? '' : (0).toFixed(decimals)) + suffix);
+  const [display, setDisplay] = useState(prefix + (target === null ? '' : target.toFixed(decimals)) + suffix);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || target === null) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -37,6 +40,9 @@ export default function StatCounter({ value, duration = 1100, className = 'num' 
               else setDisplay(prefix + target.toFixed(decimals) + suffix);
             }
             requestAnimationFrame(step);
+          } else if (!started.current) {
+            // still out of sight: wind it back so it can count up
+            setDisplay(prefix + (0).toFixed(decimals) + suffix);
           }
         });
       },

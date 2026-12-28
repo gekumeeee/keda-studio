@@ -7,12 +7,14 @@ import HeroStage from './site/HeroStage';
 import HeroFaces from './site/HeroFaces';
 import BlockStrip from './site/BlockStrip';
 import ClientsMarquee from './site/ClientsMarquee';
+import TeachersSection from './site/TeachersSection';
 import ServicesTabs from './site/ServicesTabs';
 import ImpactStats from './site/ImpactStats';
 import Faq from './site/Faq';
 import CtaBlock from './site/CtaBlock';
 import { ArrowIcon } from './site/Icons';
-import { SITE_COPY, pick } from '@/lib/i18n';
+import { waLink } from '@/lib/contact';
+import { SITE_COPY, pick, langPath } from '@/lib/i18n';
 
 const STEP_COLORS = ['var(--acid)', 'var(--magenta)', 'var(--aqua)', 'var(--tangerine)'];
 const AUDIENCES = [
@@ -22,7 +24,9 @@ const AUDIENCES = [
 ];
 const lines = (text) => String(text || '').replace(/\n/g, ' ');
 
-export default function HomeView({ clients, settings, lang = 'en', fanCards = [] }) {
+export default function HomeView({ clients, settings, lang = 'en', fanCards = [], teacherWorks = [], counts }) {
+  const waHref = waLink(settings, lang);
+  const lastLine = pick(settings.heroLine3, lang);
   const c = SITE_COPY[lang];
   const fixedHeading = pick(settings.heroHeading, lang);
   const words = settings.heroWords
@@ -32,7 +36,7 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
     title: pick(s.title, lang),
     tab: pick(s.tab, lang),
     desc: pick(s.desc, lang),
-    stat: s.stat,
+    stat: s.showStat ? s.stat : '',
     statLabel: pick(s.statLabel, lang),
     image: s.image,
     points: pick(s.points, lang).split('\n').map((p) => p.trim()).filter(Boolean),
@@ -59,17 +63,21 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
                       <RotatingWord words={words} />
                     </span>
                   ) : null}
-                  <span className="ln" style={{ '--i': 2 }}>{pick(settings.heroLine3, lang)}</span>
+                  {lastLine ? <span className="ln" style={{ '--i': 2 }}>{lastLine}</span> : null}
                 </h1>
               )}
             </div>
             <p className="sub rv" style={{ '--d': '.16s' }}>{pick(settings.heroPara, lang)}</p>
             <div className="hero-cta rv" style={{ '--d': '.24s' }}>
-              <Link className="btn btn-acid mag" href="/contact">
+              <a
+                className="btn btn-acid mag"
+                href={waHref || langPath(lang, '/contact')}
+                {...(waHref ? { target: '_blank', rel: 'noopener noreferrer', 'data-track': 'whatsapp:hero' } : {})}
+              >
                 <span>{pick(settings.heroCtaLabel, lang).replace(/\s*[→←]\s*$/, '')}</span>
                 <ArrowIcon />
-              </Link>
-              <Link className="btn btn-line mag" href="/portfolio">
+              </a>
+              <Link className="btn btn-line mag" href={langPath(lang, '/portfolio')}>
                 <span>{c.seeWork}</span>
                 <ArrowIcon />
               </Link>
@@ -90,13 +98,15 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
                 </div>
                 <p>{c.clientsLead}</p>
               </div>
-              <ClientsMarquee clients={clients} />
+              <ClientsMarquee clients={clients} lang={lang} />
             </div>
           </section>
         ) : null}
 
+        <TeachersSection settings={settings} works={teacherWorks} lang={lang} />
+
         {services.length ? (
-          <section className="sec" id="services" style={clients.length ? { paddingTop: 0 } : undefined}>
+          <section className="sec" id="services" style={{ paddingTop: 0 }}>
             <div className="wrap">
               <div className="svc-head rv">
                 <span className="eyebrow"><i />{pick(settings.servicesEyebrow, lang)}</span>
@@ -104,6 +114,7 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
                 <p className="lead">{c.servicesLead}</p>
               </div>
               <ServicesTabs
+                lang={lang}
                 services={services}
                 startLabel={pick(settings.ctaButton, lang)}
                 tablistLabel={pick(settings.servicesEyebrow, lang)}
@@ -119,7 +130,7 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
                 <span className="eyebrow"><i />{c.process.eyebrow}</span>
                 <h2 className="d">{c.process.heading}</h2>
                 <p className="lead">{c.process.lead}</p>
-                <Link className="btn btn-fg" href="/contact">
+                <Link className="btn btn-fg" href={langPath(lang, '/contact')}>
                   <span>{c.process.button}</span>
                   <ArrowIcon />
                 </Link>
@@ -137,7 +148,7 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
           </div>
         </section>
 
-        <ImpactStats settings={settings} lang={lang} />
+        <ImpactStats settings={settings} counts={counts} lang={lang} />
 
         <section className="sec" style={{ paddingTop: 0 }}>
           <div className="wrap">

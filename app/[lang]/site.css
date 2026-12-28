@@ -857,3 +857,40 @@ html[dir="rtl"] .pr-after{letter-spacing:0; text-transform:none; font-size:13.5p
   .wb-caret{animation:none;}
   .wb-card:hover .wb-shot img{object-position:50% 0;}
 }
+
+/* ---------- the offer's end date, beside its badge ---------- */
+.pr-offer-row{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin:0 auto 18px;}
+.pr-offer-row .pr-offer{margin:0;}
+.pr-until{font-weight:700; font-size:15px; color:var(--fg);}
+
+/* ---------- for teachers ---------- */
+.tch{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:clamp(24px,4vw,56px); align-items:center; padding:clamp(24px,4vw,56px); border-radius:var(--r-xl); background:var(--panel); box-shadow:inset 0 0 0 1px var(--edge);}
+.tch h2{font-size:clamp(34px,4.4vw,64px);}
+.tch .lead{margin:16px 0 26px; color:var(--fg-dim);}
+.tch-works{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+.tch-w{position:relative; display:block; aspect-ratio:4/5; overflow:hidden; border-radius:var(--r-md); background:var(--card);}
+.tch-w img{width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease);}
+.tch-w:hover img{transform:scale(1.05);}
+.tch-w .pill{position:absolute; inset-inline-start:10px; bottom:10px; max-width:calc(100% - 20px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:var(--ink); color:var(--paper);}
+
+/* fewer than four numbers fill the row */
+.stats[data-n="1"]{grid-template-columns:1fr;} .stats[data-n="2"]{grid-template-columns:1fr 1fr;} .stats[data-n="3"]{grid-template-columns:repeat(3,1fr);}
+
+/* ---------- the fixed WhatsApp button (components/site/FloatWhatsApp.js) ---------- */
+.wa-float{position:fixed; z-index:60; right:max(18px,env(safe-area-inset-right)); bottom:max(18px,env(safe-area-inset-bottom)); width:60px; height:60px; display:grid; place-items:center; border-radius:50%; background:#25D366; color:var(--ink); box-shadow:0 10px 26px rgba(0,0,0,.35); transform:translateY(var(--lift,0)); transition:transform .25s var(--ease), opacity .2s, scale .2s;}
+.wa-float svg{width:32px; height:32px;}
+.wa-float:hover{scale:1.06;}
+.wa-float.away{opacity:0; scale:.7; pointer-events:none;}
+
+@media (max-width:900px){
+  .tch{grid-template-columns:minmax(0,1fr);}
+  .stats[data-n="3"]{grid-template-columns:1fr 1fr;}
+  /* a comfortable thumb target for every control */
+  .nav-r .ic,.nav-r .lang,.nav-r .burger{min-width:44px; height:44px;}
+  .fp{min-height:44px;}
+}
+@media (max-width:560px){
+  .tch-works{gap:8px;}
+  .tch-w .pill{display:none;}
+  .wa-float{width:56px; height:56px; right:14px; bottom:14px;}
+}

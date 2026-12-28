@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { pick } from '@/lib/i18n';
 import { cardView, whatsappLink } from '@/lib/pricing';
+import OfferBadge from './OfferBadge';
 import { CheckIcon } from './Icons';
 
 // The offer ribbon, the term switch and the package cards. Every card shows
@@ -11,17 +12,16 @@ import { CheckIcon } from './Icons';
 // per-month price, the total paid up front and what that saves).
 // "Book" opens WhatsApp with the package and term already written. All the
 // wording comes from the pricing content (lib/pricing.js, admin Prices tab).
-export default function PricingPlans({ pricing, lang }) {
+export default function PricingPlans({ pricing, offerOn, lang }) {
   const [ti, setTi] = useState(0);
   const term = pricing.terms[ti] || pricing.terms[0];
   const lb = pricing.labels;
-  const offer = pick(pricing.offer, lang);
   const offerLabel = pick(pricing.offerLabel, lang);
   const platforms = pick(pricing.platforms, lang);
 
   return (
     <>
-      {offer ? <p className="pr-offer rv"><span aria-hidden="true">%</span>{offer}</p> : null}
+      <OfferBadge offer={pricing.promo} active={offerOn} lang={lang} />
       <div className="pr-switch-wrap rv">
         <div className="pr-switch" role="radiogroup" aria-label={lang === 'ar' ? 'مدة الاشتراك' : 'Billing term'}>
           {pricing.terms.map((t, i) => (

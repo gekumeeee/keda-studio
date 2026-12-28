@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import PortfolioVideo from '../PortfolioVideo';
+import { imgProps } from '@/lib/images';
+import { SITE_COPY } from '@/lib/i18n';
 import { NextIcon, PlusIcon, PlayIcon } from './Icons';
 
 // The portfolio's client galleries: filter pills (All + each client, with
@@ -21,7 +23,7 @@ function fill(items) {
   return { half, cells: [...half, ...half] };
 }
 
-function Tile({ item, index, name, onOpen, hidden, labels }) {
+function Tile({ item, index, name, onOpen, hidden, labels, alt }) {
   // the tile starts portrait and takes the picture's own shape once loaded
   const setRatio = (e) => {
     const img = e.currentTarget;
@@ -40,7 +42,7 @@ function Tile({ item, index, name, onOpen, hidden, labels }) {
       style={item.orientation === 'landscape' && !item.image ? { '--ar': '16 / 9' } : item.orientation === 'portrait' && !item.image ? { '--ar': '9 / 16' } : undefined}
     >
       {item.image ? (
-        <img loading="lazy" decoding="async" src={item.image} alt="" draggable={false} onLoad={setRatio} onContextMenu={noMenu} />
+        <img loading="lazy" decoding="async" {...imgProps(item.image, '(max-width:560px) 60vw, 340px')} alt={hidden ? '' : alt} draggable={false} onLoad={setRatio} onContextMenu={noMenu} />
       ) : (
         <span className="vid">{item.label}</span>
       )}
@@ -57,6 +59,7 @@ export default function PortfolioGallery({ galleries, initial = 'all', labels, l
   const from = useRef(null);
   const closeBtn = useRef(null);
   const rtl = lang === 'ar';
+  const { workAlt } = SITE_COPY[lang];
   const total = galleries.reduce((n, g) => n + g.items.length, 0);
 
   function pick(key) {
@@ -126,7 +129,7 @@ export default function PortfolioGallery({ galleries, initial = 'all', labels, l
         return (
           <article className={`pf-row${r % 2 ? ' rev' : ''}`} key={g.key} hidden={filter !== 'all' && filter !== g.key}>
             <header className="pf-head">
-              {g.logo ? <img className="pf-logo" src={g.logo} alt="" loading="lazy" draggable={false} /> : null}
+              {g.logo ? <img className="pf-logo" {...imgProps(g.logo, '160px')} alt="" loading="lazy" draggable={false} /> : null}
               <img className="face-sm" src={`/blocks/block-${FACES[r % FACES.length]}.svg`} alt="" draggable={false} />
               <h3 className="d">{g.name}</h3>
               <span className="pf-count" style={{ '--c': COUNT_COLORS[r % COUNT_COLORS.length] }}>
@@ -142,6 +145,7 @@ export default function PortfolioGallery({ galleries, initial = 'all', labels, l
                     index={i}
                     name={g.name}
                     labels={labels}
+                    alt={workAlt({ ...it, client: g.name })}
                     // only the first pass of each strip is reachable by
                     // keyboard; the rest are repeats for the loop
                     hidden={n >= g.items.length}
@@ -171,7 +175,7 @@ export default function PortfolioGallery({ galleries, initial = 'all', labels, l
               <PortfolioVideo src={item.video} poster={item.image} orientation={item.orientation} label={item.title || shown.name} />
             </div>
           ) : (
-            <img key={item.id} src={item.image} alt={item.title || ''} draggable={false} onContextMenu={noMenu} />
+            <img key={item.id} {...imgProps(item.image, '92vw')} alt={workAlt({ ...item, client: shown.name })} draggable={false} onContextMenu={noMenu} />
           )}
           <button className="lb-x" type="button" aria-label={labels.close} onClick={close} ref={closeBtn}>
             <PlusIcon rotate />

@@ -4,7 +4,7 @@ import FanSlides from './FanSlides';
 // The fan of real work rising out of the bottom of the hero: one card per
 // client, each cycling that client's images and opening their gallery on the
 // portfolio page. Which cards show, their images and the character for each
-// image are all worked out in app/(site)/page.js (see lib/cardFan.js).
+// image are all worked out in app/[lang]/page.js (see lib/cardFan.js).
 
 // Fixed geometry per slot: an arc wants the outer cards rotated further AND
 // dropped further, and five positions aren't worth a formula.
@@ -54,7 +54,7 @@ export default function ClientCardFan({ cards = [] }) {
             }}
             aria-label={c.name}
           >
-            <FanSlides slides={c.slides} delay={i * 650} tag={c.name} tagStyle={TAGS[slotIndex]} />
+            <FanSlides slides={c.slides} delay={i * 650} tag={c.name} label={c.label} tagStyle={TAGS[slotIndex]} />
           </Link>
         );
       })}

@@ -6,11 +6,12 @@ import BlockStrip from './site/BlockStrip';
 import ImpactStats from './site/ImpactStats';
 import CtaBlock from './site/CtaBlock';
 import { ArrowIcon } from './site/Icons';
-import { SITE_COPY, pick } from '@/lib/i18n';
+import { imgProps } from '@/lib/images';
+import { SITE_COPY, pick, langPath } from '@/lib/i18n';
 
 // The about page: a page head, the violet panel with "كده" set as a
 // dictionary entry beside who KEDA is, then the impact numbers.
-export default function AboutView({ settings, lang = 'en' }) {
+export default function AboutView({ settings, counts, lang = 'en' }) {
   const c = SITE_COPY[lang].about;
   const [line1, line2] = splitTitle(pick(settings.aboutPanelHeading, lang));
   const eyebrow = pick(settings.aboutEyebrow, lang);
@@ -31,14 +32,14 @@ export default function AboutView({ settings, lang = 'en' }) {
               <div className="ab-pills">
                 {c.pills.map((p) => <span key={p}>{p}</span>)}
               </div>
-              <Link className="btn btn-paper" href="/contact">
+              <Link className="btn btn-paper" href={langPath(lang, '/contact')}>
                 <span>{pick(settings.ctaButton, lang)}</span>
                 <ArrowIcon />
               </Link>
             </div>
             <div className="ab-card">
               {settings.aboutImage ? (
-                <img className="ab-photo" src={settings.aboutImage} alt="" draggable={false} />
+                <img className="ab-photo" {...imgProps(settings.aboutImage, '(max-width:900px) 90vw, 480px')} alt="" loading="lazy" draggable={false} />
               ) : null}
               <div className="dict">
                 <img className="t" src="/blocks/block-02.svg" alt="" draggable={false} />
@@ -51,7 +52,7 @@ export default function AboutView({ settings, lang = 'en' }) {
             </div>
           </div>
         </section>
-        <ImpactStats settings={settings} lang={lang} padTop={false} />
+        <ImpactStats settings={settings} counts={counts} lang={lang} padTop={false} />
         <CtaBlock settings={settings} lang={lang} />
       </main>
       <Footer settings={settings} lang={lang} />

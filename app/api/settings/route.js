@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { getSettings, saveSettings } from '@/lib/store';
-import { DEFAULTS, mergeSettings } from '@/lib/defaults';
+import { saveSettings } from '@/lib/store';
+import { DEFAULTS, mergeSettings, migrateSettings } from '@/lib/defaults';
+import { getSiteSettings } from '@/lib/siteData';
 import { requirePermission } from '@/lib/auth';
 import { readBody, badBody } from '@/lib/apiInput';
 
@@ -15,15 +16,16 @@ function cleanLoc(v) {
 export async function GET() {
   const gate = await requirePermission('settings');
   if (gate.error) return gate.error;
-  const saved = await getSettings({ fresh: true });
-  return NextResponse.json(mergeSettings(saved));
+  return NextResponse.json(await getSiteSettings({ fresh: true }));
 }
 
 export async function PUT(request) {
   const gate = await requirePermission('settings');
   if (gate.error) return gate.error;
-  const body = await readBody(request);
-  if (!body) return badBody();
+  const sent = await readBody(request);
+  if (!sent) return badBody();
+  // a form left open from before the wording changed can't bring the old back
+  const body = migrateSettings(sent);
   const clean = {};
 
   for (const key of Object.keys(DEFAULTS)) {
@@ -40,6 +42,7 @@ export async function PUT(request) {
             title: cleanLoc(s?.title),
             desc: cleanLoc(s?.desc),
             stat: typeof s?.stat === 'string' ? s.stat.trim() : '',
+            showStat: s?.showStat === true,
             image: typeof s?.image === 'string' ? s.image.trim() : '',
             tab: cleanLoc(s?.tab),
             statLabel: cleanLoc(s?.statLabel),
@@ -49,12 +52,16 @@ export async function PUT(request) {
     } else if (key === 'impact') {
       clean[key] = Array.isArray(val)
         ? val.map((it) => ({
+            kind: typeof it?.kind === 'string' ? it.kind : 'custom',
+            show: it?.show === true,
             value: typeof it?.value === 'string' ? it.value.trim() : '',
             color: typeof it?.color === 'string' ? it.color : 'var(--green)',
             label: cleanLoc(it?.label),
             sub: cleanLoc(it?.sub),
           }))
         : def;
+    } else if (key === 'teachersWorks') {
+      clean[key] = Array.isArray(val) ? val.filter((id) => typeof id === 'string' && id).slice(0, 3) : def;
     } else if (isLoc(def)) {
       clean[key] = cleanLoc(val);
     } else {

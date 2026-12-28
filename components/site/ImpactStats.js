@@ -1,5 +1,6 @@
 import StatCounter from '../StatCounter';
 import { pick } from '@/lib/i18n';
+import { visibleImpact } from '@/lib/stats';
 
 // "Our impact": the admin's numbers as colour cards, each counting up as it
 // comes into view.
@@ -19,7 +20,9 @@ function cardColor(value, i) {
   return m && ACCENTS.includes(m[1]) ? m[1] : ORDER[i % ORDER.length];
 }
 
-export default function ImpactStats({ settings, lang, padTop = true }) {
+export default function ImpactStats({ settings, counts, lang, padTop = true }) {
+  const items = visibleImpact(settings.impact, counts);
+  if (!items.length) return null;
   return (
     <section className="sec" id="impact" style={padTop ? undefined : { paddingTop: 0 }}>
       <div className="wrap">
@@ -27,8 +30,8 @@ export default function ImpactStats({ settings, lang, padTop = true }) {
           <span className="eyebrow"><i />{pick(settings.impactEyebrow, lang)}</span>
           <h2 className="d">{pick(settings.impactHeading, lang).replace(/\n/g, ' ')}</h2>
         </div>
-        <div className="stats">
-          {settings.impact.map((it, i) => {
+        <div className="stats" data-n={Math.min(items.length, 4)}>
+          {items.map((it, i) => {
             const c = cardColor(it.color, i);
             const [block, rot] = BLOCKS[i % BLOCKS.length];
             return (

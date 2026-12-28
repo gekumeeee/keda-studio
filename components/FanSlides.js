@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { imgProps } from '@/lib/images';
 
 // One hero card's window and its character, cycling through the client's
 // project images. Each slide is { src, face }: the face was chosen on the
@@ -10,7 +11,7 @@ const HOLD = 3200;
 
 const noMenu = (e) => e.preventDefault();
 
-export default function FanSlides({ slides, delay = 0, tag, tagStyle }) {
+export default function FanSlides({ slides, delay = 0, tag, label, tagStyle }) {
   const [index, setIndex] = useState(0);
   // Images that failed to load drop out of the rotation, so a broken link in
   // the admin never turns up as an empty card every few seconds.
@@ -62,8 +63,8 @@ export default function FanSlides({ slides, delay = 0, tag, tagStyle }) {
             <img
               key={s.src}
               className={state || undefined}
-              src={s.src}
-              alt=""
+              {...imgProps(s.src, '(max-width:900px) 46vw, 280px')}
+              alt={i === current ? [label, tag].filter(Boolean).join(' — ') : ''}
               // the two outer cards are hidden on phones; lazy keeps their
               // images from downloading there
               loading="lazy"

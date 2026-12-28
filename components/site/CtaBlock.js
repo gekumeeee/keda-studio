@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { pick, SITE_COPY } from '@/lib/i18n';
+import { pick, SITE_COPY, langPath } from '@/lib/i18n';
 import { ArrowIcon } from './Icons';
 
 // The closing magenta block, with the call to action from Site Content.
@@ -27,7 +27,7 @@ export default function CtaBlock({ settings, lang }) {
         </h2>
         <p className="rv" style={{ '--d': '.12s' }}>{c.lead}</p>
         <div className="cta-act rv" style={{ '--d': '.18s' }}>
-          <Link className="btn btn-ink" href="/contact">
+          <Link className="btn btn-ink" href={langPath(lang, '/contact')}>
             <span>{pick(settings.ctaButton, lang)}</span>
             <ArrowIcon />
           </Link>

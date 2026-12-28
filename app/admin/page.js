@@ -1,5 +1,7 @@
 'use client';
 
+import { AUTO_KINDS } from '@/lib/stats';
+import { sizedUrl } from '@/lib/images';
 import { useEffect, useState } from 'react';
 import { WORD_COLORS, mergeSettings } from '@/lib/defaults';
 import PortfolioVideo from '@/components/PortfolioVideo';
@@ -60,6 +62,7 @@ const TAB_SUB = {
 const CONTENT_SECTIONS = [
   ['Brand', 'Brand'],
   ['Hero', 'Hero'],
+  ['Teachers', 'Teachers section'],
   ['Services', 'Services'],
   ['Headings', 'Sections headings'],
   ['Portfolio', 'Portfolio page'],
@@ -492,7 +495,7 @@ export default function AdminPage() {
     }));
   }
   function addService() {
-    setSettingsForm((f) => ({ ...f, services: [...f.services, { title: { en: '', ar: '' }, desc: { en: '', ar: '' }, stat: '', image: '', tab: { en: '', ar: '' }, statLabel: { en: '', ar: '' }, points: { en: '', ar: '' } }] }));
+    setSettingsForm((f) => ({ ...f, services: [...f.services, { title: { en: '', ar: '' }, desc: { en: '', ar: '' }, stat: '', showStat: false, image: '', tab: { en: '', ar: '' }, statLabel: { en: '', ar: '' }, points: { en: '', ar: '' } }] }));
   }
   function removeService(idx) {
     setSettingsForm((f) => ({ ...f, services: f.services.filter((_, i) => i !== idx) }));
@@ -510,7 +513,7 @@ export default function AdminPage() {
     }));
   }
   function addImpact() {
-    setSettingsForm((f) => ({ ...f, impact: [...f.impact, { value: '', color: 'var(--green)', label: { en: '', ar: '' }, sub: { en: '', ar: '' } }] }));
+    setSettingsForm((f) => ({ ...f, impact: [...f.impact, { kind: 'custom', show: true, value: '', color: 'var(--violet)', label: { en: '', ar: '' }, sub: { en: '', ar: '' } }] }));
   }
   function removeImpact(idx) {
     setSettingsForm((f) => ({ ...f, impact: f.impact.filter((_, i) => i !== idx) }));
@@ -1980,6 +1983,38 @@ export default function AdminPage() {
                   </div>
 
                   <div className="panel">
+                    <div className="panel-head"><h3>Teachers section</h3><span className="panel-tag">{isAr ? 'عربي' : 'English'}</span></div>
+                    <Field label="Heading"><input value={locVal('teachersHeading')} onChange={setLoc('teachersHeading')} /></Field>
+                    <Field label="Text"><textarea value={locVal('teachersText')} onChange={setLoc('teachersText')} /></Field>
+                    <Field label="Button label (opens the packages)"><input value={locVal('teachersButton')} onChange={setLoc('teachersButton')} /></Field>
+                    <label className="repeat-label">The three pieces of work shown</label>
+                    {[0, 1, 2].map((n) => {
+                      const id = settingsForm.teachersWorks[n] || '';
+                      const options = projects.filter((p) => p.status === 'live' && p.image);
+                      return (
+                        <div className="repeat-item" key={n}>
+                          <select
+                            className="neutral-input"
+                            value={id}
+                            style={{ flex: '1 1 auto', width: 'auto', minWidth: 0 }}
+                            aria-label={`Teachers work ${n + 1}`}
+                            onChange={(e) => setSettingsForm((f) => ({ ...f, teachersWorks: [0, 1, 2].map((k) => (k === n ? e.target.value : f.teachersWorks[k] || '')) }))}
+                          >
+                            <option value="">— none —</option>
+                            {id && !options.some((p) => p.id === id) ? <option value={id}>Current pick (not in the live work)</option> : null}
+                            {options.map((p, k) => (
+                              <option key={p.id} value={p.id}>{`${clients.find((c) => c.id === p.clientId)?.name || p.client || 'Work'} — ${p.title || `#${k + 1}`}`}</option>
+                            ))}
+                          </select>
+                          {options.some((p) => p.id === id) ? (
+                            <img src={sizedUrl(options.find((p) => p.id === id).image, 480)} alt="" width="44" height="55" style={{ objectFit: 'cover', borderRadius: 6 }} />
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="panel">
                     <div className="panel-head"><h3>Services — “What We Do”</h3><span className="panel-tag">{isAr ? 'عربي' : 'English'}</span></div>
                     <div className="field-row">
                       <Field label="Eyebrow"><input value={locVal('servicesEyebrow')} onChange={setLoc('servicesEyebrow')} /></Field>
@@ -2000,6 +2035,7 @@ export default function AdminPage() {
                         <div className="repeat-subrow">
                           <input className="neutral-input" value={s.stat ?? ''} onChange={(e) => updateServiceNeutral(i, 'stat', e.target.value)} aria-label={`Service ${i + 1} big number`} placeholder="Big number, e.g. 50+" />
                           <input value={s.statLabel?.[editLang] ?? ''} onChange={(e) => updateService(i, 'statLabel', e.target.value)} placeholder={isAr ? 'بجانب الرقم، مثلًا هوية' : 'Beside the number, e.g. identities'} aria-label="Number label" />
+                          <label className="show-check"><input type="checkbox" checked={s.showStat === true} onChange={(e) => updateServiceNeutral(i, 'showStat', e.target.checked)} /> Show number</label>
                         </div>
                         <textarea value={s.points?.[editLang] ?? ''} onChange={(e) => updateService(i, 'points', e.target.value)} placeholder={isAr ? 'نقاط الخدمة — سطر لكل نقطة' : 'Bullet points — one per line'} aria-label="Bullet points" style={{ marginTop: 10 }} />
                         {/* shown framed on the service's card (optional) */}
@@ -2039,10 +2075,12 @@ export default function AdminPage() {
                       <Field label="Heading (Enter → bold second line)"><textarea value={locVal('impactHeading')} onChange={setLoc('impactHeading')} /></Field>
                     </div>
                     <label className="repeat-label">Impact numbers</label>
+                    <p className="field-hint" style={{ marginBottom: 10 }}>&quot;Auto&quot; numbers are counted from the portfolio and clients. The others appear only when they have a number and Show is ticked.</p>
                     {settingsForm.impact.map((it, i) => (
                       <div className="repeat-card" key={i}>
                         <div className="repeat-card-head">
-                          <input className="neutral-input impact-value-input" value={it.value ?? ''} onChange={(e) => updateImpactNeutral(i, 'value', e.target.value)} aria-label={`Stat ${i + 1} value`} placeholder="700M+" />
+                          <label className="show-check"><input type="checkbox" checked={it.show === true} onChange={(e) => updateImpactNeutral(i, 'show', e.target.checked)} /> Show</label>
+                          <input className="neutral-input impact-value-input" readOnly={AUTO_KINDS.includes(it.kind)} title={AUTO_KINDS.includes(it.kind) ? 'Counted automatically from your portfolio and clients' : undefined} value={AUTO_KINDS.includes(it.kind) ? 'Auto' : it.value ?? ''} onChange={(e) => updateImpactNeutral(i, 'value', e.target.value)} aria-label={`Stat ${i + 1} value`} placeholder="Number" />
                           <input value={it.label?.[editLang] ?? ''} onChange={(e) => updateImpact(i, 'label', e.target.value)} aria-label={`Stat ${i + 1} label`} placeholder={isAr ? 'العنوان' : 'Label'} />
                           <select className="neutral-input" value={it.color} onChange={(e) => updateImpactNeutral(i, 'color', e.target.value)} aria-label={`Stat ${i + 1} colour`}>
                             {WORD_COLORS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
@@ -2108,6 +2146,12 @@ export default function AdminPage() {
                     <div className="panel-head"><h3>Contact &amp; social</h3><span className="panel-tag">Both languages</span></div>
                     <Field label="Contact email (shown on the contact page)">
                       <input type="email" value={settingsForm.contactEmail} onChange={setNeutral('contactEmail')} placeholder="hello@keda.studio" />
+                    </Field>
+                    <Field label="WhatsApp number (every WhatsApp button, the price page included)">
+                      <input className="neutral-input" dir="ltr" value={settingsForm.whatsapp} onChange={setNeutral('whatsapp')} placeholder="01xxxxxxxxx" />
+                    </Field>
+                    <Field label={`Ready WhatsApp message (${isAr ? 'عربي' : 'English'})`}>
+                      <input value={locVal('waMessage')} onChange={setLoc('waMessage')} />
                     </Field>
                     <div className="field-row">
                       <Field label="Facebook URL"><input className="neutral-input" value={settingsForm.facebookUrl} onChange={setNeutral('facebookUrl')} placeholder="https://facebook.com/…" /></Field>
@@ -2211,6 +2255,7 @@ export default function AdminPage() {
                     reports and more — as one JSON file. Useful as a backup, or if you ever need to move this
                     site to a different Vercel account: the file is the same data, just not tied to this one.
                   </p>
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a download, not a page */}
                   <a className="btn-secondary" style={{ display: 'inline-block', flex: 'none', textDecoration: 'none', textAlign: 'center' }} href="/api/admin/export-data">
                     Download full backup
                   </a>

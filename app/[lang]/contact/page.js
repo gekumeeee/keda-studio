@@ -1,7 +1,6 @@
-import { cookies } from 'next/headers';
-import { getSettings } from '@/lib/store';
-import { mergeSettings } from '@/lib/defaults';
-import { normalizeLang, LANG_COOKIE, UI, pick } from '@/lib/i18n';
+import { pageLang } from '@/lib/pageLang';
+import { getSiteSettings } from '@/lib/siteData';
+import { UI, pick } from '@/lib/i18n';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHead from '@/components/site/PageHead';
@@ -10,25 +9,22 @@ import ContactForm from '@/components/ContactForm';
 import EmailCopy from '@/components/EmailCopy';
 import { pageMetadata } from '@/lib/site';
 
-// See app/(site)/page.js for why there's no `force-dynamic` export here.
-export async function generateMetadata() {
-  const settings = mergeSettings(await getSettings());
-  // the tab title follows the visitor's language like the page does; a
-  // crawler has no cookie, so it still gets the English one
-  const lang = normalizeLang((await cookies()).get(LANG_COOKIE)?.value);
-  return pageMetadata({
-    title: `${lang === 'ar' ? UI.ar.nav.contact : 'Contact'} — ${settings.siteName || 'Keda Agency'}`,
-    description:
-      'Start a project with KEDA. Tell us about your brand and we’ll get back to you — no chatbots, just the agency.',
-    path: '/contact',
-  });
+export const revalidate = 300;
+
+const META = {
+  ar: { title: 'تواصل معنا | KEDA Agency', description: 'كلمنا عن مشروعك واتساب او من الفورم، وهنرد عليك في اقرب وقت.' },
+  en: { title: 'Contact us | KEDA Agency', description: 'Tell us about your project on WhatsApp or through the form, and we’ll get back to you.' },
+};
+
+export async function generateMetadata({ params }) {
+  const lang = await pageLang(params);
+  return pageMetadata({ lang, ...META[lang], path: '/contact' });
 }
 
-export default async function ContactPage() {
-  const cookieStore = await cookies();
-  const lang = normalizeLang(cookieStore.get(LANG_COOKIE)?.value);
+export default async function ContactPage({ params }) {
+  const lang = await pageLang(params);
   const t = UI[lang];
-  const settings = mergeSettings(await getSettings());
+  const settings = await getSiteSettings();
 
   return (
     <>

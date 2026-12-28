@@ -2,7 +2,7 @@ import { JetBrains_Mono } from 'next/font/google';
 import Header from './Header';
 import Footer from './Footer';
 import WebShowcase from './site/WebShowcase';
-import { pick } from '@/lib/i18n';
+import { pick, langPath } from '@/lib/i18n';
 
 // Only this page loads the mono font (self-hosted by next/font at build).
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600', '800'], variable: '--mono', display: 'swap' });
@@ -50,7 +50,7 @@ export default function WebView({ settings, websites, lang = 'en' }) {
               <div className="wb-term-body">
                 <p dir="ltr"><b>$</b> keda new-site --for <span className="s">&quot;you&quot;</span></p>
                 <h2 className="d">{pick(intro.cta, lang)}</h2>
-                <a className="btn btn-acid" href="/contact" data-track="web:cta"><span>{ar ? 'ابدأ مشروعك' : 'Start your project'}</span></a>
+                <a className="btn btn-acid" href={langPath(lang, '/contact')} data-track="web:cta"><span>{ar ? 'ابدأ مشروعك' : 'Start your project'}</span></a>
               </div>
             </div>
           </div>

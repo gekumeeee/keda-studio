@@ -478,12 +478,14 @@ export default function ContentTab({ username = '' }) {
   return (
     <div id="dashboard" dir="ltr" className={`cp${draft ? ' is-editing' : ''}`}>
       <header className="cp-bar">
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a className="cp-brand" href="/admin">
           <img className="logo-d" src="/brand/keda-logo-white.png" alt="KEDA Agency" /><img className="logo-l" src="/brand/keda-logo-black.png" alt="KEDA Agency" />
           <span>Content plan</span>
         </a>
         <div className="cp-bar-right">
           {username ? <span className="cp-user">{username}</span> : null}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a className="view-site" href="/admin">← Admin</a>
         </div>
       </header>

@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowIcon, CheckIcon } from './Icons';
+import { langPath } from '@/lib/i18n';
+import { imgProps } from '@/lib/images';
 
 // "What we do": one tab per service from the admin's Site Content, the whole
 // block taking on each service's colour. The colours and the scene of block
@@ -15,7 +17,7 @@ const LOOKS = [
   { c: 'var(--violet)', fg: 'var(--paper)', blocks: [['08', '40%', '6%', '6%', '9deg', '7s', '0s', '0s'], ['07', '38%', '50%', '4%', '-11deg', '8s', '-3s', '.1s'], ['09', '32%', '32%', '48%', '4deg', '6.7s', '-1s', '.2s']], tags: [['4%', '64%', '-5deg', '0s'], ['62%', '62%', '6deg', '.4s']] },
 ];
 
-export default function ServicesTabs({ services, startLabel, tablistLabel }) {
+export default function ServicesTabs({ services, startLabel, tablistLabel, lang }) {
   const [active, setActive] = useState(0);
   const tabs = useRef([]);
   const look = LOOKS[active % LOOKS.length];
@@ -81,7 +83,7 @@ export default function ServicesTabs({ services, startLabel, tablistLabel }) {
                   ))}
                 </ul>
               ) : null}
-              <Link className="btn btn-ink" href="/contact">
+              <Link className="btn btn-ink" href={langPath(lang, '/contact')}>
                 <span>{startLabel}</span>
                 <ArrowIcon />
               </Link>
@@ -97,7 +99,7 @@ export default function ServicesTabs({ services, startLabel, tablistLabel }) {
                   style={{ '--w': w, '--x': x, '--y': y, '--r': r, '--t': t, '--dl': dl, '--pd': pd }}
                 />
               ))}
-              {s.image ? <img className="ph" src={s.image} alt="" draggable={false} /> : null}
+              {s.image ? <img className="ph" {...imgProps(s.image, '(max-width:900px) 60vw, 380px')} alt="" loading="lazy" draggable={false} /> : null}
               {s.points.slice(0, 2).map((p, k) => {
                 const [x, y, r, pd] = lk.tags[k];
                 return (

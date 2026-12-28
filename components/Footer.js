@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { UI, SITE_COPY, pick } from '@/lib/i18n';
+import { UI, SITE_COPY, pick, langPath } from '@/lib/i18n';
 
 export default function Footer({ settings = {}, lang = 'en' }) {
   const t = UI[lang];
@@ -20,14 +20,14 @@ export default function Footer({ settings = {}, lang = 'en' }) {
         <p className="t">{c.tagline}</p>
         <div className="f-col">
           <h4>{c.explore}</h4>
-          <Link href="/">{t.nav.home}</Link>
-          <Link href="/portfolio">{t.nav.portfolio}</Link>
-          <Link href="/web">{t.nav.web}</Link>
-          <Link href="/price">{t.nav.price}</Link>
-          <Link href="/about">{t.nav.about}</Link>
-          <Link href="/#services">{nav.services}</Link>
-          <Link href="/#process">{nav.process}</Link>
-          <Link href="/#faq">{nav.faq}</Link>
+          <Link href={langPath(lang, '/')}>{t.nav.home}</Link>
+          <Link href={langPath(lang, '/portfolio')}>{t.nav.portfolio}</Link>
+          <Link href={langPath(lang, '/web')}>{t.nav.web}</Link>
+          <Link href={langPath(lang, '/price')}>{t.nav.price}</Link>
+          <Link href={langPath(lang, '/about')}>{t.nav.about}</Link>
+          <Link href={langPath(lang, '/#services')}>{nav.services}</Link>
+          <Link href={langPath(lang, '/#process')}>{nav.process}</Link>
+          <Link href={langPath(lang, '/#faq')}>{nav.faq}</Link>
         </div>
         {socials.length > 0 ? (
           <div className="f-col">
@@ -39,7 +39,7 @@ export default function Footer({ settings = {}, lang = 'en' }) {
         ) : null}
         <div className="f-col">
           <h4>{c.contact}</h4>
-          <Link href="/contact">{t.nav.contact}</Link>
+          <Link href={langPath(lang, '/contact')}>{t.nav.contact}</Link>
           {email ? <a href={`mailto:${email}`} dir="ltr">{email}</a> : null}
           <span className="f-city">{c.city}</span>
         </div>

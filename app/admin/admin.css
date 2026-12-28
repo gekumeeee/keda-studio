@@ -1652,3 +1652,7 @@ td.msg-cell{max-width:340px; color:var(--text-dim);}
 }
 #dashboard .ws-shot .image-upload-preview{width:100%; max-width:none;}
 #dashboard .ws-shot .image-upload-preview img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:0 0 14px 14px;}
+
+/* a tick box with its word, on the numbers and the offer */
+#dashboard .show-check{display:inline-flex; align-items:center; gap:8px; white-space:nowrap; font-size:13px; cursor:pointer;}
+#dashboard .show-check input{width:18px; height:18px; flex:none; accent-color:var(--acid);}

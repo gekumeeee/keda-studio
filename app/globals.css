@@ -24,7 +24,9 @@ button{font-family:inherit;}
    load, never on a client-side Link navigation. A solid ground (the
    theme's, so a paper-theme visitor isn't flashed ink) masks the page
    while it's up. */
-.loading-splash{
+/* the boot script (components/HtmlShell.js) asks for it on the first page */
+.loading-splash{display:none;}
+[data-splash] .loading-splash{
   position:fixed; inset:0; z-index:9999;
   display:flex; align-items:center; justify-content:center;
   background:var(--ink); pointer-events:none;
@@ -39,7 +41,7 @@ button{font-family:inherit;}
 /* With motion reduced, skip the splash outright rather than hold a static
    screen over the page for a second. */
 @media (prefers-reduced-motion: reduce){
-  .loading-splash{display:none;}
+  [data-splash] .loading-splash{display:none;}
 }
 .loading-splash-icon{
   position:relative; z-index:1; width:52px; height:auto;

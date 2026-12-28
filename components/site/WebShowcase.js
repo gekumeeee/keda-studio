@@ -1,5 +1,6 @@
 'use client';
 
+import { imgProps } from '@/lib/images';
 import { useEffect, useRef, useState } from 'react';
 import { pick } from '@/lib/i18n';
 import { KINDS, hostOf } from '@/lib/websites';
@@ -41,7 +42,7 @@ function Screen({ site, name }) {
   if (site.image) {
     return (
       <div className="wb-shot">
-        <img src={site.image} alt={name} loading="lazy" draggable={false} />
+        <img {...imgProps(site.image, '(max-width:900px) 92vw, 600px')} alt={name} loading="lazy" draggable={false} />
       </div>
     );
   }

@@ -42,7 +42,12 @@ function Flag({ code }) {
 function eventName(key) {
   const [kind, detail] = key.split(':');
   if (kind === 'book') return `Book package · ${detail}`;
-  if (kind === 'whatsapp') return detail === 'price' ? 'WhatsApp · price page button' : 'WhatsApp button';
+  if (kind === 'whatsapp') {
+    const where = { price: 'price page button', build: 'build your package', float: 'fixed button', hero: 'home page button' }[detail];
+    return where ? `WhatsApp · ${where}` : 'WhatsApp button';
+  }
+  if (kind === 'form') return 'Contact form sent';
+  if (kind === 'teachers') return 'Teachers section · packages';
   if (kind === 'site') return `Opened a site · ${detail}`;
   if (kind === 'web') return 'Web page · start project';
   if (kind === 'call') return 'Phone call';

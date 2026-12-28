@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pick } from '@/lib/i18n';
 import { builderTotal, suggestPlan, serviceLine, fill, fmtNum, whatsappLink } from '@/lib/pricing';
 
@@ -12,6 +12,8 @@ import { builderTotal, suggestPlan, serviceLine, fill, fmtNum, whatsappLink } fr
 // note says so and can jump to that package's card. The request goes to
 // WhatsApp with the choice written out. Prices and wording live in
 // lib/pricing.js (builder), and the packages' contents in plan.includes.
+const KEEP = 'kd_build';
+
 export default function BuildPackage({ pricing, lang }) {
   const b = pricing.builder;
   const lb = b.labels;
@@ -20,6 +22,33 @@ export default function BuildPackage({ pricing, lang }) {
   const startPlatforms = () => b.platforms.filter((p) => p.on).map((p) => p.id);
   const [sel, setSel] = useState({});
   const [plats, setPlats] = useState(startPlatforms);
+
+  // Switching the language loads the other page, so the choice is kept for
+  // the tab and picked up again there.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => {
+      try {
+        const kept = JSON.parse(sessionStorage.getItem(KEEP) || 'null');
+        if (kept) {
+          setSel(Object.fromEntries(b.services.map((x) => [x.id, Math.min(x.kind === 'toggle' ? 1 : x.max, Math.max(0, Math.round(Number(kept.sel?.[x.id]) || 0)))])));
+          setPlats(b.platforms.filter((p) => kept.plats?.includes(p.id)).map((p) => p.id));
+        }
+      } catch {
+        // storage off or unreadable: start empty
+      }
+      setReady(true);
+    }, 0);
+    return () => clearTimeout(id);
+  }, [b]);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      sessionStorage.setItem(KEEP, JSON.stringify({ sel, plats }));
+    } catch {
+      // storage off: nothing to keep
+    }
+  }, [ready, sel, plats]);
 
   const set = (id, n) => setSel((s) => ({ ...s, [id]: n }));
   // a service tied to a platform (thumbnails → YouTube) only counts while

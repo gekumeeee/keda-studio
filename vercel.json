@@ -1,7 +1,8 @@
 {
   "git": {
     "deploymentEnabled": {
-      "media": false
+      "media": false,
+      "media-sizes": false
     }
   }
 }

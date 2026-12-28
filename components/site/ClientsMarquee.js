@@ -1,11 +1,13 @@
 import Link from 'next/link';
+import { langPath } from '@/lib/i18n';
+import { imgProps } from '@/lib/images';
 
 // "Our clients": every client's logo on one strip, drifting past one after
 // another with no frames. Dim at rest, each lights up with its own coloured
 // glow when pointed at, and opens that client's work on the portfolio page.
 const GLOWS = ['var(--acid)', 'var(--aqua)', 'var(--tangerine)', 'var(--cobalt)', 'var(--violet)', 'var(--magenta)'];
 
-export default function ClientsMarquee({ clients }) {
+export default function ClientsMarquee({ clients, lang }) {
   if (!clients.length) return null;
   // enough logos in one group to run wider than the screen, then the group
   // twice over so the -50% loop is seamless
@@ -24,7 +26,7 @@ export default function ClientsMarquee({ clients }) {
                   key={`${copy}-${i}`}
                   className="cl"
                   style={{ '--c': GLOWS[clients.indexOf(c) % GLOWS.length] }}
-                  href={`/portfolio?client=${encodeURIComponent(c.id)}`}
+                  href={langPath(lang, `/portfolio?client=${encodeURIComponent(c.id)}`)}
                   aria-label={c.name}
                   // only the first pass is reachable by keyboard; the rest
                   // are the same links again, there for the loop
@@ -32,7 +34,7 @@ export default function ClientsMarquee({ clients }) {
                   aria-hidden={first ? undefined : true}
                 >
                   {c.logo ? (
-                    <img src={c.logo} alt="" loading="lazy" draggable={false} />
+                    <img {...imgProps(c.logo, '180px')} alt={first ? c.name : ''} loading="lazy" draggable={false} />
                   ) : (
                     <span className="nm">{c.name}</span>
                   )}

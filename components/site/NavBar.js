@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import ThemeToggle from './ThemeToggle';
 import LangToggle from '../LangToggle';
+import { langPath } from '@/lib/i18n';
 import { ArrowIcon, FacebookIcon, InstagramIcon } from './Icons';
 
 const ICONS = { facebook: FacebookIcon, instagram: InstagramIcon };
@@ -37,11 +38,11 @@ export default function NavBar({ active, lang, labels, socials }) {
   }, [open]);
 
   const pages = [
-    { href: '/', key: 'home', label: labels.home },
-    { href: '/portfolio', key: 'portfolio', label: labels.portfolio },
-    { href: '/web', key: 'web', label: labels.web },
-    { href: '/price', key: 'price', label: labels.price },
-    { href: '/about', key: 'about', label: labels.about },
+    { href: langPath(lang, '/'), key: 'home', label: labels.home },
+    { href: langPath(lang, '/portfolio'), key: 'portfolio', label: labels.portfolio },
+    { href: langPath(lang, '/web'), key: 'web', label: labels.web },
+    { href: langPath(lang, '/price'), key: 'price', label: labels.price },
+    { href: langPath(lang, '/about'), key: 'about', label: labels.about },
   ];
   const close = () => setOpen(false);
   const socialLinks = (cls) =>
@@ -58,7 +59,7 @@ export default function NavBar({ active, lang, labels, socials }) {
     <>
       <header className={`nav${scrolled ? ' scrolled' : ''}`}>
         <div className="nav-in">
-          <Link className="brand" href="/" aria-label={labels.brand}>
+          <Link className="brand" href={langPath(lang, '/')} aria-label={labels.brand}>
             <img className="logo-d" src="/brand/keda-logo-white.png" alt="KEDA Agency" width="411" height="168" draggable={false} />
             <img className="logo-l" src="/brand/keda-logo-black.png" alt="KEDA Agency" width="411" height="168" draggable={false} />
           </Link>
@@ -78,7 +79,7 @@ export default function NavBar({ active, lang, labels, socials }) {
             {socialLinks('ic soc')}
             <ThemeToggle label={labels.theme} />
             <LangToggle lang={lang} />
-            <Link className="nav-cta" href="/contact">
+            <Link className="nav-cta" href={langPath(lang, '/contact')}>
               <span>{labels.contact}</span>
               <ArrowIcon />
             </Link>
@@ -103,10 +104,10 @@ export default function NavBar({ active, lang, labels, socials }) {
         {pages.map((p) => (
           <Link key={p.key} className="m" href={p.href} onClick={close}>{p.label}</Link>
         ))}
-        <Link className="m" href="/#services" onClick={close}>{labels.services}</Link>
-        <Link className="m" href="/#faq" onClick={close}>{labels.faq}</Link>
+        <Link className="m" href={langPath(lang, '/#services')} onClick={close}>{labels.services}</Link>
+        <Link className="m" href={langPath(lang, '/#faq')} onClick={close}>{labels.faq}</Link>
         <div className="menu-foot">
-          <Link className="nav-cta" href="/contact" style={{ margin: 0 }} onClick={close}>
+          <Link className="nav-cta" href={langPath(lang, '/contact')} style={{ margin: 0 }} onClick={close}>
             <span>{labels.contact}</span>
             <ArrowIcon />
           </Link>
