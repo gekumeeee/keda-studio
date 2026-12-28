@@ -286,9 +286,13 @@ html[dir="rtl"] .fp{padding:7px 18px 11px; font-size:16px;}
 .pf-head{position:relative; max-width:1240px; margin:0 auto 22px; padding-inline:var(--pad); display:flex; align-items:center; gap:16px; min-height:80px;}
 .pf-logo{position:absolute; inset-inline-end:calc(var(--pad) + 150px); top:50%; translate:0 -50%; height:110px; width:auto; max-width:32%; object-fit:contain; opacity:.14; filter:grayscale(1) brightness(2.2); pointer-events:none;}
 .pf-head h3{position:relative; font-size:clamp(30px,3.6vw,52px);}
+/* client names look the same on the Arabic and the English page */
+.pf-head h3.d,html[dir="rtl"] .pf-head h3.d{text-transform:uppercase; line-height:1.08; letter-spacing:0;}
 .pf-head .face-sm{position:relative; width:46px; rotate:-10deg; filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));}
 .pf-count{position:relative; margin-inline-start:auto; font-family:var(--display); font-weight:800; font-size:14px; color:var(--ink); background:var(--c); padding:7px 14px 5px; border-radius:999px; white-space:nowrap;}
-.pf-strip{overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);}
+/* ltr in both languages: the loop slides left, so the track has to start at
+   the left edge. In rtl it hung off the right one and slid out of view. */
+.pf-strip{direction:ltr; overflow:hidden; -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);}
 .pf-track{display:flex; gap:16px; width:max-content; direction:ltr; animation:tp var(--dur,60s) linear infinite;}
 .pf-row.rev .pf-track{animation-direction:reverse;}
 .pf-strip:hover .pf-track,.pf-strip:focus-within .pf-track{animation-play-state:paused;}

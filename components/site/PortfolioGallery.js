@@ -12,6 +12,14 @@ import { NextIcon, PlusIcon, PlayIcon } from './Icons';
 const COUNT_COLORS = ['var(--aqua)', 'var(--magenta)', 'var(--acid)', 'var(--tangerine)', 'var(--violet)'];
 const FACES = ['09', '04', '01', '07', '03'];
 
+// "6 works", with the Arabic word following its number (3–10 take the plural).
+function worksCount(n, lang) {
+  if (lang !== 'ar') return `${n} ${n === 1 ? 'work' : 'works'}`;
+  if (n === 1) return 'عمل واحد';
+  if (n === 2) return 'عملين';
+  return `${n} ${n % 100 >= 3 && n % 100 <= 10 ? 'أعمال' : 'عمل'}`;
+}
+
 const noMenu = (e) => e.preventDefault();
 
 // Each strip repeats its pieces until a pass is wide enough to cover a wide
@@ -133,7 +141,7 @@ export default function PortfolioGallery({ galleries, initial = 'all', labels, l
               <img className="face-sm" src={`/blocks/block-${FACES[r % FACES.length]}.svg`} alt="" draggable={false} />
               <h3 className="d">{g.name}</h3>
               <span className="pf-count" style={{ '--c': COUNT_COLORS[r % COUNT_COLORS.length] }}>
-                {g.items.length} {labels.works}
+                {worksCount(g.items.length, lang)}
               </span>
             </header>
             <div className="pf-strip">
