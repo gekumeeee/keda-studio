@@ -3,13 +3,13 @@ import HeroFaces from './HeroFaces';
 
 // The inner pages' opener: the hero's rings and faces around a two-line
 // title, the second line in the theme's first accent.
-export default function PageHead({ eyebrow, line1, line2, sub, className = '', children }) {
+export default function PageHead({ eyebrow, line1, line2, sub, className = '', faces = true, children }) {
   return (
     <HeroStage className={`hero page ${className}`.trim()}>
       <div className="hero-in">
         {eyebrow ? <p className="eyebrow rv"><span>{eyebrow}</span></p> : null}
         <div className="hero-type">
-          <HeroFaces variant="page" />
+          {faces ? <HeroFaces variant="page" /> : null}
           <h1 className="d">
             <span className="ln" style={{ '--i': 0 }}>{line1}</span>
             {line2 ? <span className="ln pg-w" style={{ '--i': 1 }}>{line2}</span> : null}

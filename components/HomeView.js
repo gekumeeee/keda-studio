@@ -6,6 +6,7 @@ import ClientCardFan from './ClientCardFan';
 import HeroStage from './site/HeroStage';
 import HeroFaces from './site/HeroFaces';
 import BlockStrip from './site/BlockStrip';
+import KedaCrew from './site/KedaCrew';
 import ClientsMarquee from './site/ClientsMarquee';
 import TeachersSection from './site/TeachersSection';
 import ServicesTabs from './site/ServicesTabs';
@@ -185,6 +186,7 @@ export default function HomeView({ clients, settings, lang = 'en', fanCards = []
         </section>
 
         <CtaBlock settings={settings} lang={lang} />
+        <KedaCrew page="home" />
       </main>
       <Footer settings={settings} lang={lang} />
     </>

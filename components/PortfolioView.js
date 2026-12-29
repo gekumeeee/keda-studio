@@ -2,6 +2,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageHead, { splitTitle } from './site/PageHead';
 import BlockStrip from './site/BlockStrip';
+import KedaCrew from './site/KedaCrew';
 import CtaBlock from './site/CtaBlock';
 import PortfolioGallery from './site/PortfolioGallery';
 import { getVideoEmbed, guessEmbedOrientation } from '@/lib/videoEmbed';
@@ -75,7 +76,7 @@ export default function PortfolioView({ projects, settings, clients = [], lang =
   return (
     <>
       <Header active="portfolio" settings={settings} lang={lang} />
-      <main id="top">
+      <main id="top" className="pg-portfolio">
         <PageHead eyebrow={pick(settings.portfolioEyebrow, lang)} line1={line1} line2={line2} sub={SITE_COPY[lang].workLead} />
         <BlockStrip />
         <section className="work inset flush" id="work">
@@ -86,6 +87,7 @@ export default function PortfolioView({ projects, settings, clients = [], lang =
           )}
         </section>
         <CtaBlock settings={settings} lang={lang} />
+        <KedaCrew page="portfolio" />
       </main>
       <Footer settings={settings} lang={lang} />
     </>

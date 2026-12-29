@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageHead from '@/components/site/PageHead';
 import BlockStrip from '@/components/site/BlockStrip';
+import KedaCrew from '@/components/site/KedaCrew';
 import ContactForm from '@/components/ContactForm';
 import EmailCopy from '@/components/EmailCopy';
 import { pageMetadata } from '@/lib/site';
@@ -29,7 +30,7 @@ export default async function ContactPage({ params }) {
   return (
     <>
       <Header active="contact" settings={settings} lang={lang} />
-      <main id="top">
+      <main id="top" className="pg-contact">
         <PageHead
           eyebrow={t.contact.eyebrow}
           line1={pick(settings.contactHeadingLine1, lang)}
@@ -53,6 +54,7 @@ export default async function ContactPage({ params }) {
             <ContactForm lang={lang} />
           </div>
         </section>
+        <KedaCrew page="contact" />
       </main>
       <Footer settings={settings} lang={lang} />
     </>

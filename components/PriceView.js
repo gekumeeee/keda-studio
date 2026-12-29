@@ -2,6 +2,7 @@ import Header from './Header';
 import Footer from './Footer';
 import PageHead, { splitTitle } from './site/PageHead';
 import BlockStrip from './site/BlockStrip';
+import KedaCrew from './site/KedaCrew';
 import Faq from './site/Faq';
 import PricingPlans from './site/PricingPlans';
 import BuildPackage from './site/BuildPackage';
@@ -20,7 +21,7 @@ export default function PriceView({ settings, pricing, offerOn, lang = 'en' }) {
   return (
     <>
       <Header active="price" settings={settings} lang={lang} />
-      <main id="top">
+      <main id="top" className="pg-price">
         <PageHead eyebrow={pick(pricing.eyebrow, lang)} line1={line1} line2={line2} sub={pick(pricing.sub, lang)} className="price-head" />
         <BlockStrip />
 
@@ -70,6 +71,7 @@ export default function PriceView({ settings, pricing, offerOn, lang = 'en' }) {
             ) : null}
           </div>
         </section>
+        <KedaCrew page="price" />
       </main>
       <Footer settings={settings} lang={lang} />
     </>

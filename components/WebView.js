@@ -2,6 +2,7 @@ import { JetBrains_Mono } from 'next/font/google';
 import Header from './Header';
 import Footer from './Footer';
 import WebShowcase from './site/WebShowcase';
+import KedaCrew from './site/KedaCrew';
 import { pick, langPath } from '@/lib/i18n';
 
 // Only this page loads the mono font (self-hosted by next/font at build).
@@ -19,7 +20,7 @@ export default function WebView({ settings, websites, lang = 'en' }) {
   return (
     <>
       <Header active="web" settings={settings} lang={lang} />
-      <main id="top" className={`web-mode ${mono.variable}`}>
+      <main id="top" className={`web-mode pg-web ${mono.variable}`}>
         <section className="wb-hero">
           <div className="wrap wb-hero-in">
             <div className="wb-hero-txt">
@@ -55,6 +56,7 @@ export default function WebView({ settings, websites, lang = 'en' }) {
             </div>
           </div>
         </section>
+        <KedaCrew page="web" />
       </main>
       <Footer settings={settings} lang={lang} />
     </>

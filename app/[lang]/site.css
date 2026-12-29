@@ -319,24 +319,39 @@ html[dir="rtl"] .fp{padding:7px 18px 11px; font-size:16px;}
 .lb-p svg{transform:scaleX(-1);}
 
 /* ---------- about ----------
-   Who KEDA is, next to the word itself set as a dictionary entry. */
-.about{position:relative; background:var(--violet); color:var(--paper); border-radius:var(--r-xl); padding:clamp(30px,5vw,72px); display:grid; grid-template-columns:auto 1.1fr .9fr; gap:clamp(24px,4vw,56px); align-items:center; overflow:hidden; isolation:isolate;}
-.ab-side{writing-mode:vertical-rl; transform:rotate(180deg); font-size:clamp(70px,8vw,128px); line-height:.8; color:transparent; -webkit-text-stroke:2px rgba(242,239,230,.5); letter-spacing:.04em; user-select:none;}
-html[dir="rtl"] .ab-side{transform:none;}
-.ab-main h2{font-size:clamp(40px,5.2vw,78px); margin:14px 0 20px;}
-.ab-main p{font-size:clamp(17px,1.4vw,19px); max-width:34em; color:rgba(242,239,230,.86);}
-.ab-pills{display:flex; flex-wrap:wrap; gap:8px; margin:26px 0 30px;}
-.ab-pills span{font-family:var(--display); font-weight:700; font-size:14px; padding:8px 15px 6px; border-radius:999px; box-shadow:inset 0 0 0 1.5px rgba(242,239,230,.4);}
+   The mark as a dictionary entry the characters finish (AboutWord.js), then
+   who KEDA is. */
+.ab{position:relative; background:var(--acid); color:var(--ink); border-radius:var(--r-xl); padding:clamp(26px,4vw,56px) clamp(22px,5vw,72px) clamp(34px,5vw,72px); overflow:hidden; isolation:isolate;}
+.abw-stage{position:relative; width:min(100%,880px); margin-inline:auto; container-type:inline-size; aspect-ratio:400/186; direction:ltr; --keda-line:transparent;}
+.abw-word{position:absolute; inset:0; width:100%; height:100%; overflow:visible; transform-origin:50% 100%;}
+.abw-word path{fill:var(--ink);}
+/* the last letter: tipped over on the ground until it clicks into place */
+.abw-ha{transform-origin:150px 175px; transform:translate(-98px,5px) rotate(-17deg); cursor:pointer;}
+.abw-c{position:absolute; width:19%; pointer-events:none; opacity:0; transition:opacity .3s;} .abw.in .abw-c{opacity:1;}
+.abw-c svg{display:block; width:100%; height:auto; aspect-ratio:590/540; overflow:visible;}
+.abw-c.pusher{left:11%; bottom:2%; transform:translateX(-24.5cqw);}
+.abw-c.judge{left:71.5%; bottom:2%;}
+.abw-c.surfer{width:14.5%; left:58.2%; bottom:68.5%;}
+.abw[data-state="push"] .abw-ha,.abw[data-state="push"] .pusher{transition:transform 2.6s cubic-bezier(.4,.1,.5,1), opacity .3s;}
+.abw[data-state="back"] .abw-ha,.abw[data-state="back"] .pusher{transition:transform 1.2s cubic-bezier(.3,.6,.4,1);}
+.abw[data-state="push"] .abw-ha{transform:translate(-5px,5px) rotate(-9deg);}
+.abw[data-state="keda"] .abw-ha{transform:none; transition:transform .42s cubic-bezier(.3,1.7,.5,1);}
+.abw[data-state="push"] .pusher,.abw[data-state="keda"] .pusher{transform:none;}
+.abw-line{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; border-top:4px solid var(--ink); padding-top:16px;}
+.ab-ph{font-family:var(--display); font-weight:700; font-size:clamp(17px,1.8vw,24px);} .ab-ph b{font-weight:800; margin-inline-end:6px;} .ab-ph i{font-style:normal; opacity:.65; font-weight:600; font-size:.78em; margin-inline-start:6px;}
+.abw-again{font-family:var(--display); font-weight:700; font-size:15px; color:var(--ink); background:none; border:0; min-height:44px; padding:8px 18px; border-radius:999px; box-shadow:inset 0 0 0 2px var(--ink); cursor:pointer; transition:background .2s, color .2s, opacity .2s;}
+.abw-again:hover{background:var(--ink); color:var(--acid);} .abw-again[aria-disabled="true"]{opacity:.4;}
+.ab-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,72px); margin-top:clamp(28px,4vw,52px);}
+.ab-grid h2{font-size:clamp(40px,5.2vw,78px);}
+.ab-text p{font-size:clamp(17px,1.4vw,19px); max-width:36em;} .ab-text .ab-def{font-weight:600; font-size:clamp(20px,1.9vw,27px); line-height:1.35; margin-bottom:16px;}
+.ab-def b{font-family:var(--display); font-weight:800;}
+.ab-pills{display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 28px;}
+.ab-pills span{font-family:var(--display); font-weight:700; font-size:14px; padding:8px 15px 6px; border-radius:999px; box-shadow:inset 0 0 0 1.5px rgba(13,13,13,.4);}
 html[dir="rtl"] .ab-pills span{padding:5px 15px 9px;}
-.dict{position:relative; background:var(--acid); color:var(--ink); border-radius:var(--r-lg); padding:34px 30px 32px; rotate:-3deg; box-shadow:0 30px 60px rgba(13,13,13,.35); transition:rotate .5s var(--ease), transform .5s var(--ease);}
-.dict:hover{rotate:0deg; transform:translateY(-6px);}
-.dict .w{font-family:'Baloo Bhaijaan 2',sans-serif; font-weight:800; font-size:clamp(80px,9vw,140px); line-height:1; direction:rtl; text-align:start;}
-.dict .ph{font-family:var(--display); font-weight:700; font-size:20px; margin-top:6px;} .dict .ph i{font-style:normal; opacity:.6; font-weight:600; margin-inline-start:8px; font-size:15px;}
-.dict hr{border:0; border-top:2px solid var(--ink); margin:18px 0 16px;}
-.dict .df{position:relative; z-index:1; font-weight:600; font-size:17px; line-height:1.45;}
-.dict .df b{font-family:var(--display); font-weight:800; margin-inline-end:6px;}
-.dict img{position:absolute; width:86px; filter:drop-shadow(0 12px 16px rgba(13,13,13,.35));}
-.dict img.t{top:-38px; inset-inline-end:-18px; rotate:14deg;} .dict img.b{bottom:-46px; inset-inline-start:-34px; rotate:-12deg; width:62px;}
+.ab-photo{width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--r-lg); margin-top:24px;}
+@media (max-width:900px){.ab-grid{grid-template-columns:1fr;}}
+@media (max-width:560px){.abw-stage{width:calc(100% + 28px); margin-inline:-14px;}}
+@media (prefers-reduced-motion:reduce){.abw-ha,.abw-c{transition:none !important;}}
 
 /* ---------- impact ---------- */
 .impact-head{text-align:center; display:flex; flex-direction:column; align-items:center; gap:16px; margin-bottom:44px;}
@@ -407,7 +422,6 @@ footer{background:var(--inv-bg); box-shadow:inset 0 0 0 1px var(--inv-edge); col
   .svc-panel{grid-template-columns:1fr;} .vis{order:-1; min-height:290px;}
   .aud{grid-template-columns:1fr;} .ac-b{min-height:260px;}
   .faq{grid-template-columns:1fr;} .faq h2{position:static;}
-  .about{grid-template-columns:1fr;} .ab-side{display:none;} .dict{max-width:420px;}
 }
 @media (max-width:900px){
   .hero{padding-top:120px;}
@@ -514,8 +528,6 @@ html[dir="rtl"] .vis img.ph{left:auto; right:20%;}
 .lb-cap{max-width:calc(100% - 160px); overflow:hidden; text-overflow:ellipsis;}
 
 /* about: an admin-set photo sits behind the dictionary card */
-.ab-card{position:relative;}
-.ab-photo{width:78%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--r-lg); rotate:5deg; margin:0 0 -42% auto; box-shadow:0 30px 60px rgba(13,13,13,.35);}
 
 /* ---------- contact page ---------- */
 .contact{display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(28px,5vw,64px); align-items:start;}
@@ -898,3 +910,79 @@ html[dir="rtl"] .pr-after{letter-spacing:0; text-transform:none; font-size:13.5p
   .tch-w .pill{display:none;}
   .wa-float{width:56px; height:56px; right:14px; bottom:14px;}
 }
+
+/* ---------- the KEDA characters ----------
+   A body behind something on the page and its hands in front of it
+   (components/site/KedaCrew.js). Out of the flow, so nothing moves for them. */
+.kc{position:absolute; left:0; top:0; width:0; height:0; pointer-events:none; visibility:hidden; --keda-line:#f1efe9;}
+.kc.on{visibility:visible;}
+.kc svg{position:absolute; left:calc(var(--ox) * -1); top:calc(var(--oy) * -1); width:var(--w); height:var(--h); max-width:none; overflow:visible; transform-origin:var(--ox) var(--oy);}
+/* cut off at the edge it is holding, so a see-through card never shows legs */
+.kc-back{z-index:1; clip-path:polygon(-700px -700px, 700px -700px, 700px 3px, -700px 3px);}
+.kc-front{z-index:3;}
+.kc-body{pointer-events:auto; cursor:pointer;}
+.wb-hero-in,.pr-grid,.contact,.pg-portfolio,.pg-price{position:relative;}
+.wb-hero-in,.pr-grid,.contact{isolation:isolate;}
+.wb-hero-in .wb-code{position:relative; z-index:2;} .pr-grid .pr-card,.contact .c-form{z-index:2;}
+.pg-portfolio > .kc-back,.pg-price > .kc-back{z-index:5;} .pg-portfolio > .kc-front,.pg-price > .kc-front{z-index:7;}
+/* stacked layouts: headroom, so the character never covers the words above */
+@media (max-width:900px){.wb-hero-in .wb-code,.contact .c-form{margin-top:30px;}}
+
+/* each inner page in its character's colour; the buttons stay acid */
+.pg-web{--pg:#00E5C0;} .pg-portfolio{--pg:#FF5C1A;} .pg-price{--pg:#FF2E88;} .pg-about{--pg:#9B5BFF;} .pg-contact{--pg:#5B7DFF;}
+[data-theme="light"] .pg-web{--pg:#00806C;} [data-theme="light"] .pg-portfolio{--pg:#D9430A;} [data-theme="light"] .pg-price{--pg:#E0126B;} [data-theme="light"] .pg-about{--pg:#7A2BF5;} [data-theme="light"] .pg-contact{--pg:#1E4BFF;}
+.pg-portfolio .hero,.pg-price .hero,.pg-about .hero,.pg-contact .hero{--w0:var(--pg); --eyebrow:var(--pg); --spot:color-mix(in srgb, var(--pg) 17%, transparent);}
+.pg-web .wb-eyebrow{color:var(--pg);} .pg-web .wb-caret{background:var(--pg);}
+
+/* ---------- about: the crew under the title (components/site/AboutCrew.js) ----------
+   Their feet rest on the tilted strip that overlaps the hero's bottom edge. */
+.hero.page.crewed{padding-bottom:calc(clamp(40px,5vw,76px) - 2vw - 7px);}
+.crewed .hero-in{gap:20px;}
+.crewed h1{flex-direction:row; flex-wrap:wrap; justify-content:center; column-gap:.26em; font-size:clamp(38px,8vw,118px);}
+.crewed h1 .pg-w,.crewed .eyebrow{transition:color .45s;}
+.acr{width:100%; display:flex; flex-direction:column; align-items:center; gap:22px;}
+.acr-shoot[aria-disabled="true"]{opacity:.55;}
+.acr-stage{position:relative; width:min(1160px,100%,128vh); container-type:inline-size;}
+.acr-say{--tx:var(--at); direction:ltr; position:relative; height:92px; display:flex; align-items:flex-end; justify-content:center; z-index:4; pointer-events:none;}
+html[dir="rtl"] .acr-say p{direction:rtl;}
+.acr-say p{position:relative; max-width:min(560px,100%); padding:12px 24px; border-radius:22px; background:var(--card); color:var(--fg); box-shadow:inset 0 0 0 1.5px var(--edge), var(--soft-shadow); text-align:center; font-size:16px; line-height:1.4; animation:acrSay .35s var(--ease) both;}
+.acr-say p b{display:block; font-family:var(--display); font-weight:800; font-size:21px; line-height:1.25; color:var(--pg);}
+.acr-say p.big b{font-size:44px; line-height:1.1;}
+/* the bubble leans toward whoever is talking, its tail right above them */
+.acr-say.tail p{left:calc((var(--tx) - 50%) * var(--pull,.62));} .acr-say.short{--pull:1;}
+.acr-say.tail::after{content:""; position:absolute; left:var(--tx); bottom:-7px; width:16px; height:16px; margin-left:-8px; rotate:45deg; border-radius:0 0 4px; background:var(--card); box-shadow:inset -1.5px -1.5px 0 var(--edge);}
+@keyframes acrSay{from{opacity:0; transform:translateY(10px) scale(.95);} to{opacity:1; transform:none;}}
+.acr-row{position:relative; height:19.5cqw; margin-top:18px; direction:ltr;}
+.acr-one{position:absolute; bottom:0; left:calc(var(--x) * 1%); width:21cqw; margin-left:-10.5cqw; padding:0; border:0; background:none; cursor:pointer; --s:1;
+  transform:translateY(calc((50 - var(--x)) * .02444cqw)); -webkit-tap-highlight-color:transparent;}
+/* only the figure itself takes the pointer, not the empty box around it */
+.acr-one{pointer-events:none;} .acr-one [data-body]{pointer-events:auto;}
+.acr-one.back{--s:.9;} .acr-one.on{z-index:3;}
+.acr-one > span{display:block; transform-origin:50% 100%; transform:translate(var(--ox),var(--oy)) rotate(var(--or)) scale(var(--s)); transition:transform .55s cubic-bezier(.2,.9,.25,1.25);}
+.acr-one.on > span{transform:translateY(-2%) scale(calc(var(--s) * 1.1));}
+.acr-one svg{display:block; width:100%; height:auto; aspect-ratio:590/540; translate:0 125%; --keda-line:#f1efe9; transition:translate .85s var(--ease); transition-delay:calc(var(--i) * 75ms);}
+.in .acr-one svg{translate:0 0;}
+.acr-one:focus-visible{outline:3px solid var(--pg); outline-offset:-6px; border-radius:24px;}
+.t2 .acr-one > span{transition-duration:.32s;}
+.acr-finder{position:absolute; inset:86px -1.5% 2%; z-index:5; pointer-events:none; opacity:0; scale:1.05; transition:opacity .25s, scale .45s var(--ease); --c:var(--fg);
+  background:linear-gradient(var(--c) 0 0) 0 0/34px 4px, linear-gradient(var(--c) 0 0) 0 0/4px 34px, linear-gradient(var(--c) 0 0) 100% 0/34px 4px, linear-gradient(var(--c) 0 0) 100% 0/4px 34px,
+    linear-gradient(var(--c) 0 0) 0 100%/34px 4px, linear-gradient(var(--c) 0 0) 0 100%/4px 34px, linear-gradient(var(--c) 0 0) 100% 100%/34px 4px, linear-gradient(var(--c) 0 0) 100% 100%/4px 34px; background-repeat:no-repeat;}
+.t0 .acr-finder,.t1 .acr-finder{opacity:.8;} .t2 .acr-finder{opacity:1; scale:1; --c:var(--pg);}
+.acr-flash{position:absolute; inset:86px -1.5% 2%; z-index:6; pointer-events:none; background:#fff; opacity:0; border-radius:10px;}
+.t2 .acr-flash{animation:acrFlash .7s .3s ease-out;}
+@keyframes acrFlash{0%{opacity:0;} 12%{opacity:.9;} 100%{opacity:0;}}
+.pg-about[data-who="lime"]{--pg:#D6FF3D;} .pg-about[data-who="blue"]{--pg:#5B7DFF;} .pg-about[data-who="pink"]{--pg:#FF2E88;}
+.pg-about[data-who="duo"]{--pg:#9B5BFF;} .pg-about[data-who="orange"]{--pg:#FF5C1A;} .pg-about[data-who="teal"]{--pg:#00E5C0;}
+[data-theme="light"] .pg-about[data-who="lime"]{--pg:#5B7A00;} [data-theme="light"] .pg-about[data-who="blue"]{--pg:#1E4BFF;} [data-theme="light"] .pg-about[data-who="pink"]{--pg:#E0126B;}
+[data-theme="light"] .pg-about[data-who="duo"]{--pg:#7A2BF5;} [data-theme="light"] .pg-about[data-who="orange"]{--pg:#D9430A;} [data-theme="light"] .pg-about[data-who="teal"]{--pg:#00806C;}
+/* phones: two rows, like any team photo */
+@media (max-width:700px){
+  .acr-stage{width:100%;}
+  .acr-say{height:112px;} .acr-say p{padding:10px 18px; font-size:15px;} .acr-say p b{font-size:19px;}
+  .acr-say{--tx:var(--tm);} .acr-say.tail{--pull:.12;} .acr-say.short{--pull:1;}
+  .acr-row{height:62cqw; margin-top:12px;}
+  .acr-one{left:calc(var(--m) * 1%); width:40cqw; margin-left:-20cqw; z-index:2; transform:translateY(calc((50 - var(--m)) * .02444cqw));}
+  .acr-one.back{bottom:27cqw; z-index:1; --s:.82;} .acr-one.back.on > span{transform:translateY(-9%) scale(calc(var(--s) * 1.08));}
+  .acr-finder,.acr-flash{inset:104px 0 1%;}
+}
+@media (prefers-reduced-motion:reduce){.acr-say p,.t2 .acr-flash{animation:none;} .acr-one > span,.acr-one svg,.acr-finder{transition:none;}}
